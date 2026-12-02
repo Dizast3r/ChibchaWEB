@@ -1,5 +1,5 @@
 -- Datos iniciales: roles, permisos (módulo al que entra cada rol), paquetes de hosting y una cuenta por rol interno.
--- Contraseña de las cuentas internas: Chibcha2026*  (se guarda solo su hash con sal, RNF-4)
+-- Contraseña de las cuentas internas: Chibcha2026*  (se guarda solo su hash BCrypt, que incluye la sal, RNF-4)
 
 INSERT INTO rol (id_rol, nombre) VALUES
     ('10000000-0000-0000-0000-000000000001', 'Cliente'),
@@ -34,11 +34,13 @@ ON CONFLICT DO NOTHING^;
 
 INSERT INTO usuario (id_usuario, id_rol, correo, contrasena_hash) VALUES
     ('40000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000005', 'admin@chibchaweb.co',
-     'pbkdf2$120000$NTjq/cJ1K8Pj7lC4avlMOw==$4Pb4zNC9DTpSVQ/r9xk8vy4PdYUcF9vVYBbSpCCg3gM='),
+     '$2a$10$mFAsz8GaBQM/BC/.jiHrhuk3NF/W73S42OD3.yg1B7awA2cfOtH.e'),
     ('40000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000002', 'tecnico@chibchaweb.co',
-     'pbkdf2$120000$92VXqoCLokqgQuqi6zE5OA==$6fbDLB1qqP+LYl5TkdllkVPQQhr2/07d4BXC4u0pqKU='),
+     '$2a$10$S3k9584CcLnH14JEw89dfOjI6vr/.re5b5iiZM/6UFtzXwaUyDcOC'),
     ('40000000-0000-0000-0000-000000000003', '10000000-0000-0000-0000-000000000003', 'clientes@chibchaweb.co',
-     'pbkdf2$120000$Dv52RWkw5ngR97/rRMpmyA==$xBc83x6dLFEJ6l8pgk49SBTywitWVcttfTHclkO1xdA='),
+     '$2a$10$Fm8gA0yxHTBK74tKAbE2UO94W4P9UABqjmSHSxMajlGBrl16qDol.'),
     ('40000000-0000-0000-0000-000000000004', '10000000-0000-0000-0000-000000000004', 'rrhh@chibchaweb.co',
-     'pbkdf2$120000$HU+VUQbfSkN/oplZ53Gh3w==$i2MQOxYss/JgSG5jnvYQuCIaOy0ExzXwNDpjspIZUbo=')
-ON CONFLICT DO NOTHING^;
+     '$2a$10$dF.mzU85MDGga0deSPrf0eGySYq8ahojZMP/OCcRJqtDgkZ9gYkaK')
+-- Si la base ya existía con el formato anterior (pbkdf2), se reemplaza por el hash BCrypt
+ON CONFLICT (id_usuario) DO UPDATE SET contrasena_hash = EXCLUDED.contrasena_hash
+    WHERE usuario.contrasena_hash LIKE 'pbkdf2$%'^;

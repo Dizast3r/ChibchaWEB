@@ -7,8 +7,6 @@ import { api, mensajeError } from '../api.js';
 import PanelAcceso from './PanelAcceso.jsx';
 
 const DEFINICION = {
-  nombres: [reglas.requerido('nombres')],
-  apellidos: [reglas.requerido('apellidos')],
   correo: [reglas.requerido('correo electrónico'), reglas.correo],
   contraseña: [reglas.requerido('contraseña'), reglas.minimo(8)],
 };
@@ -16,7 +14,7 @@ const DEFINICION = {
 /** AUTH-02 Registrar usuario de cliente en el sistema (rol = CLIENTE). */
 export default function Registro() {
   const navegar = useNavigate();
-  const [datos, setDatos] = useState({ nombres: '', apellidos: '', correo: '', contraseña: '' });
+  const [datos, setDatos] = useState({ correo: '', contraseña: '' });
   const [errores, setErrores] = useState({});
   const [ver, setVer] = useState(false);
   const [ventana, setVentana] = useState(null);
@@ -60,14 +58,8 @@ export default function Registro() {
         <form className="tarjeta formulario-acceso" onSubmit={(e) => { e.preventDefault(); registrarse(); }} noValidate>
           <h2>Crear tu cuenta</h2>
           <p className="nota">Ingresa tus datos para registrarte en Chibcha Web.</p>
-          <div className="etiqueta-seccion">Información personal</div>
+          <div className="etiqueta-seccion">Datos de la cuenta</div>
           <div className="campos">
-            <Campo etiqueta="Nombres" error={errores.nombres}>
-              <input className="entrada" placeholder="Ej. Juan Alberto" value={datos.nombres} onChange={cambiar('nombres')} />
-            </Campo>
-            <Campo etiqueta="Apellidos" error={errores.apellidos}>
-              <input className="entrada" placeholder="Ej. Pérez Gómez" value={datos.apellidos} onChange={cambiar('apellidos')} />
-            </Campo>
             <Campo etiqueta="Correo electrónico" error={errores.correo} ancho>
               <input className="entrada" type="email" placeholder="juan.perez@ejemplo.com" value={datos.correo} onChange={cambiar('correo')} />
             </Campo>

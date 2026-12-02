@@ -49,7 +49,7 @@ export function UsuariosInicio() {
 export function CrearUsuario() {
   const navegar = useNavigate();
   const volver = () => navegar('/usuarios');
-  const [datos, setDatos] = useState({ nombres: '', apellidos: '', correo: '', contraseña: '', rol: '' });
+  const [datos, setDatos] = useState({ correo: '', contraseña: '', rol: '' });
   const [errores, setErrores] = useState({});
   const [ver, setVer] = useState(false);
   const [ventana, setVentana] = useState(null);
@@ -61,8 +61,6 @@ export function CrearUsuario() {
 
   async function crear() {
     const encontrados = validar(datos, {
-      nombres: [reglas.requerido('nombres')],
-      apellidos: [reglas.requerido('apellidos')],
       correo: [reglas.requerido('correo electrónico'), reglas.correo],
       contraseña: [reglas.requerido('contraseña'), reglas.minimo(8)],
       rol: [reglas.requerido('rol')],
@@ -94,12 +92,6 @@ export function CrearUsuario() {
         <h2>Datos del usuario</h2>
         <p className="nota">Todos los campos son obligatorios.</p>
         <div className="campos">
-          <Campo etiqueta="Nombres" error={errores.nombres}>
-            <input className="entrada" placeholder="Ej. Ana María" value={datos.nombres} onChange={cambiar('nombres')} />
-          </Campo>
-          <Campo etiqueta="Apellidos" error={errores.apellidos}>
-            <input className="entrada" placeholder="Ej. Ruiz Torres" value={datos.apellidos} onChange={cambiar('apellidos')} />
-          </Campo>
           <Campo etiqueta="Correo electrónico" error={errores.correo}>
             <input className="entrada" placeholder="ana.ruiz@chibchaweb.co" value={datos.correo} onChange={cambiar('correo')} />
           </Campo>

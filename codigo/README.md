@@ -46,7 +46,7 @@ Los clientes se crean desde **Registrarse**. Tarjetas de prueba: Visa `4111 1111
 
 ## Correspondencia con el documento
 
-- **Paquetes Java = módulos del modelo**: `autorizaciondeusuario`, `portalcliente`, `gestiondecliente`, `gestionempleado`, `gestiondeusuario`, `serviciotecnico`. Cada clase, atributo y método tiene el nombre y el tipo del diccionario de clases (secciones 5 y 6), con un get y un set por atributo.
+- **Paquetes Java = módulos del modelo**: `autorizaciondeusuario`, `portalcliente`, `gestiondecliente`, `gestionempleado`, `gestiondeusuario`, `serviciotecnico`. Cada módulo se divide en cuatro carpetas: `controllers` (el controlador REST del módulo), `service` (la interfaz Service, su ServiceImp y el validador), `dominio` (entidades, enumeraciones, creadores e interfaces del dominio) y `mappers` (acceso a datos con JdbcTemplate). Gestión de Usuarios solo tiene `controllers` y `service`, porque reutiliza el dominio y los mappers de Autorización. En `comun/` quedan `Respuestas` (convierte los objetos a JSON) y `ManejadorErrores` (traduce las excepciones a códigos HTTP), que usan todos los controladores. Cada clase, atributo y método tiene el nombre y el tipo del diccionario de clases (secciones 5 y 6), con un get y un set por atributo.
 - **Patrones (sección 7)**:
   - Visitor: `RegistroDominio`, `VisitorRegistroDominio`.
   - Template Method: `TarjetaCredito.esTarjetaValida()` es `final`.
@@ -58,8 +58,7 @@ Los clientes se crean desde **Registrarse**. Tarjetas de prueba: Visa `4111 1111
   - RNF-1: la validación de dominio responde en unos 10 s.
   - RNF-2: bloqueo de 15 minutos tras 3 intentos fallidos.
   - RNF-3: validación inmediata en el navegador.
-  - RNF-4: hash PBKDF2 con sal.
+  - RNF-4: `Usuario.encriptarContraseña` y `Usuario.verificarContraseña` usan `BCryptPasswordEncoder` de Spring Security (dependencia `spring-security-crypto`); BCrypt genera una sal aleatoria y la guarda dentro del hash.
 - **Fuera del modelo** (infraestructura necesaria para que funcione):
-  - Los controladores REST (`presentacion/`), que solo usan las fachadas `Service`.
-  - `infraestructura/HashContrasena` (RNF-4).
+  - Los controladores REST (carpeta `controllers` de cada módulo), que solo usan las fachadas `Service`.
   - El envío al registrador de dominios queda simulado: `VisitorRegistroDominio` deja el XML en la carpeta `registradores/`.
