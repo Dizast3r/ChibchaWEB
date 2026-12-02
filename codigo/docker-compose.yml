@@ -1,0 +1,45 @@
+# ChibchaWeb completo con Docker: base de datos + backend + frontend.
+#   docker compose up --build      y abrir http://localhost:5173
+#   docker compose down            para detenerlo (los datos quedan en el volumen)
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: chibchaweb_app
+      POSTGRES_USER: chibchaweb
+      POSTGRES_PASSWORD: chibchaweb
+    ports:
+      # 5433 en el equipo para no chocar con un PostgreSQL instalado (que usa 5432)
+      - "5433:5432"
+    volumes:
+      - datos-chibchaweb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chibchaweb -d chibchaweb_app"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/chibchaweb_app
+      SPRING_DATASOURCE_USERNAME: chibchaweb
+      SPRING_DATASOURCE_PASSWORD: chibchaweb
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    volumes:
+      - registradores:/app/registradores
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  datos-chibchaweb:
+  registradores:

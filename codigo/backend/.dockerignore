@@ -1,0 +1,5 @@
+target/
+registradores/
+.idea/
+nbactions.xml
+nb-configuration.xml
