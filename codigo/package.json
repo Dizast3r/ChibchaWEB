@@ -1,0 +1,9 @@
+{
+  "name": "chibchaweb",
+  "private": true,
+  "description": "Atajos para levantar ChibchaWeb con Docker (base de datos + backend + frontend)",
+  "scripts": {
+    "docker:iniciar": "docker compose up --build",
+    "docker:detener": "docker compose down"
+  }
+}
