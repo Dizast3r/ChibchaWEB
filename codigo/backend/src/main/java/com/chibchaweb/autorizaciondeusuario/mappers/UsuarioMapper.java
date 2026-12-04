@@ -12,11 +12,11 @@ import org.springframework.stereotype.Component;
 public class UsuarioMapper {
 
     private final JdbcTemplate jdbc;
-    private final RolMapper rolMapper;
 
-    public UsuarioMapper(JdbcTemplate jdbc, RolMapper rolMapper) {
+
+    public UsuarioMapper(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
-        this.rolMapper = rolMapper;
+
     }
 
     /** Actualiza los datos de un usuario y devuelve el usuario actualizado. */
