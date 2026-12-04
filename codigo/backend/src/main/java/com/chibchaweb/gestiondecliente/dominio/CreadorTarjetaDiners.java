@@ -1,20 +1,33 @@
 package com.chibchaweb.gestiondecliente.dominio;
 
-/** Creador concreto que crea tarjetas Diners. Hereda de CreadorTarjeta. */
+/**
+ * Constructor concreto (patrón Builder) que arma tarjetas Diners: crea una {@link TarjetaDiners} y le aplica los
+ * pasos de construcción definidos en {@link CreadorTarjeta}.
+ */
 public class CreadorTarjetaDiners extends CreadorTarjeta {
 
-    /** Crea y devuelve una TarjetaCredito de la franquicia Diners (TarjetaCredito de tipo TarjetaDiners). */
+    /**
+     * {@inheritDoc}
+     *
+     * @return una {@link TarjetaDiners} con los datos normalizados
+     */
     @Override
     public TarjetaCredito crearTarjeta(String numeroTarjeta, String fechaExpiracion, String codigoSeguridad) {
-        return llenar(new TarjetaDiners(), numeroTarjeta, fechaExpiracion, codigoSeguridad);
+        return construir(new TarjetaDiners(), numeroTarjeta, fechaExpiracion, codigoSeguridad);
     }
 
-    /** Indica si el número de tarjeta corresponde a la franquicia de este creador (300-305, 36, 38 o 39). */
+    /**
+     * {@inheritDoc} Prefijos de Diners: 300-305, 36, 38 o 39.
+     */
     @Override
     public boolean reconoce(String numeroTarjeta) {
         return tienePrefijoDiners(limpiar(numeroTarjeta));
     }
 
+    /**
+     * @param numero número ya limpio
+     * @return {@code true} si el número tiene un prefijo de Diners
+     */
     static boolean tienePrefijoDiners(String numero) {
         if (numero == null || numero.length() < 3 || !numero.matches("^\\d+$")) {
             return false;

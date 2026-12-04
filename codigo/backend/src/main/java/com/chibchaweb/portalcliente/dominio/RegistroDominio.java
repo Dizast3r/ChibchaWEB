@@ -1,8 +1,11 @@
 package com.chibchaweb.portalcliente.dominio;
 
 /**
- * Datos del propietario y del dominio que el cliente desea registrar. Implementa la interfaz Dominio,
- * por lo que puede ser procesado por un visitante.
+ * Datos del propietario y del dominio que el cliente desea registrar.
+ *
+ * <p>Es el elemento concreto del patrón Visitor: implementa {@link Dominio} y, en {@link #aceptar}, se
+ * entrega al visitante para que este haga la operación (convertirlo a XML y enviarlo) sin que la clase
+ * tenga que conocerla.</p>
  */
 public class RegistroDominio implements Dominio {
 
@@ -13,12 +16,18 @@ public class RegistroDominio implements Dominio {
     /** Nombre del dominio solicitado. Rango: dominio válido (p. ej. chibchamarket.com). */
     private String nombreDominio;
     /** Teléfono de contacto del propietario. Rango: número telefónico válido (p. ej. +57 312 456 7890). */
-    private String Telefono;
+    private String telefono;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public RegistroDominio() {
     }
 
-    /** Acepta un visitante y le delega la conversión a XML y el envío al registrador externo. */
+    /**
+     * Acepta un visitante y le delega la operación (doble despacho).
+     *
+     * @param dominioVisitor visitante que procesa este registro
+     */
     @Override
     public void aceptar(DominioVisitor dominioVisitor) {
         dominioVisitor.visitar(this);
@@ -54,13 +63,13 @@ public class RegistroDominio implements Dominio {
         this.nombreDominio = nombreDominio;
     }
 
-    /** Devuelve el valor del atributo Telefono. */
+    /** Devuelve el valor del atributo telefono. */
     public String getTelefono() {
-        return Telefono;
+        return telefono;
     }
 
-    /** Asigna el valor del atributo Telefono. */
-    public void setTelefono(String Telefono) {
-        this.Telefono = Telefono;
+    /** Asigna el valor del atributo telefono. */
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
     }
 }

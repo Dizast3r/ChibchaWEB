@@ -1,6 +1,5 @@
 package com.chibchaweb.comun;
 
-import java.util.Map;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,25 +7,40 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 /**
- * Traduce los errores a los mensajes de las ventanas emergentes de los diagramas de actividades:
- * datos inválidos (400), conflictos de negocio (409) y error en la base de datos (503).
+ * Convierte las excepciones que lanzan los servicios en respuestas HTTP con un mensaje legible.
+ *
+ * <p>Así los controladores no repiten bloques try/catch: un dato inválido responde 400, un conflicto con
+ * el estado actual (por ejemplo, un ticket que ya no se puede escalar) responde 409 y un fallo de la base de
+ * datos responde 503 con un mensaje genérico, sin mostrar detalles internos.</p>
  */
 @RestControllerAdvice
 public class ManejadorErrores {
 
+    /**
+     * @param e excepción lanzada cuando los datos recibidos no cumplen las reglas de validación
+     * @return 400 con el motivo
+     */
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<Map<String, Object>> datosInvalidos(IllegalArgumentException e) {
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Respuestas.mensaje(e.getMessage()));
+    public ResponseEntity<Mensaje> datosInvalidos(IllegalArgumentException e) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(new Mensaje(e.getMessage()));
     }
 
+    /**
+     * @param e excepción lanzada cuando la operación no es posible en el estado actual de los datos
+     * @return 409 con el motivo
+     */
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<Map<String, Object>> conflicto(IllegalStateException e) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(Respuestas.mensaje(e.getMessage()));
+    public ResponseEntity<Mensaje> conflicto(IllegalStateException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new Mensaje(e.getMessage()));
     }
 
+    /**
+     * @param e error de acceso a PostgreSQL
+     * @return 503 con un mensaje genérico
+     */
     @ExceptionHandler(DataAccessException.class)
-    public ResponseEntity<Map<String, Object>> errorBaseDeDatos(DataAccessException e) {
+    public ResponseEntity<Mensaje> errorBaseDeDatos(DataAccessException e) {
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                .body(Respuestas.mensaje("Ocurrió un error en la base de datos, intenta más tarde"));
+                .body(new Mensaje("Ocurrió un error en la base de datos, intenta más tarde"));
     }
 }

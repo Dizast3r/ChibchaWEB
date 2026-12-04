@@ -15,6 +15,7 @@ public class SolicitudCobroDominio extends SolicitudCobro {
     /** Tipo de la solicitud de cobro. Rango: Texto no vacío. */
     private String tipo;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public SolicitudCobroDominio() {
     }
 

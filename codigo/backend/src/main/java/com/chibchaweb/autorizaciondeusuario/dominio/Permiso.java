@@ -1,6 +1,5 @@
 package com.chibchaweb.autorizaciondeusuario.dominio;
 
-import com.chibchaweb.gestiondecliente.dominio.Cliente;
 
 import java.util.UUID;
 
@@ -14,6 +13,7 @@ public class Permiso {
     /** Nombre del módulo al que se permite el acceso. Rango: Uno de los módulos del sistema (Portal de Cliente, Gestión de Clientes, Servicio Técnico, etc.). */
     private String moduloAccesible;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Permiso() {
     }
 

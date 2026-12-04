@@ -8,17 +8,26 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Implementación concreta del visitante que procesa el registro de dominio (CLT-09): convierte el
- * RegistroDominio a XML y lo envía a los registradores de dominio. Mientras no exista la integración con un
- * registrador real, el envío deja el archivo XML en la carpeta configurada en la propiedad del sistema
- * "chibchaweb.registradores.dir" (por defecto ./registradores).
+ * Visitante concreto (patrón Visitor) que convierte un {@link RegistroDominio} a XML y lo envía a los
+ * registradores de dominio.
+ *
+ * <p>Mientras no exista la integración con un registrador real, el envío deja el archivo XML en la carpeta
+ * indicada por la propiedad del sistema {@code chibchaweb.registradores.dir} (por defecto
+ * {@code ./registradores}).</p>
  */
 public class VisitorRegistroDominio implements DominioVisitor {
 
+    /** Constructor sin estado: el visitante no guarda datos entre visitas. */
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public VisitorRegistroDominio() {
     }
 
-    /** Procesa el registro de dominio convirtiéndolo a XML y realizando el respectivo envío. */
+    /**
+     * Convierte el registro a XML y lo deja en la carpeta de los registradores.
+     *
+     * @param dominio registro de dominio aprobado
+     * @throws IllegalStateException si no se pudo escribir el archivo
+     */
     @Override
     public void visitar(RegistroDominio dominio) {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
@@ -41,6 +50,7 @@ public class VisitorRegistroDominio implements DominioVisitor {
         }
     }
 
+    /** Escapa los caracteres especiales de XML. */
     private static String escapar(String texto) {
         if (texto == null) {
             return "";

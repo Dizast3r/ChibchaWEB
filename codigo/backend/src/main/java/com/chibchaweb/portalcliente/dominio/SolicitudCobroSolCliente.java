@@ -1,6 +1,6 @@
 package com.chibchaweb.portalcliente.dominio;
 
-import com.chibchaweb.gestiondecliente.dominio.SolicitudCliente;
+import com.chibchaweb.portalcliente.dominio.SolicitudCliente;
 import java.util.UUID;
 
 /**
@@ -15,6 +15,7 @@ public class SolicitudCobroSolCliente extends SolicitudCobro {
     /** Tipo de la solicitud de cobro. Rango: Texto no vacío. */
     private String tipo;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public SolicitudCobroSolCliente() {
     }
 

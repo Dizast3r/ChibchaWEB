@@ -3,6 +3,7 @@ package com.chibchaweb.gestiondecliente.dominio;
 /** Tarjeta de crédito de la franquicia MasterCard. Hereda de TarjetaCredito y redefine los pasos de validación propios de la franquicia. Es creada por CreadorTarjetaMasterCard. */
 public class TarjetaMasterCard extends TarjetaCredito {
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TarjetaMasterCard() {
     }
 

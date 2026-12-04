@@ -21,6 +21,7 @@ public class Empleado {
     /** Cuenta de acceso del empleado (asociación -usuario). Rango: Referencia a un objeto Usuario existente (no nula). */
     private Usuario usuario;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Empleado() {
     }
 

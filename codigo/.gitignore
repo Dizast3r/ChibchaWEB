@@ -5,3 +5,5 @@ frontend/dist/
 *.log
 .idea/
 .vscode/
+.env
+arranque.log

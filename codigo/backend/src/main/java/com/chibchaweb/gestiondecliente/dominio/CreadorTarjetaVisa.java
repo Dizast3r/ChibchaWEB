@@ -1,15 +1,24 @@
 package com.chibchaweb.gestiondecliente.dominio;
 
-/** Creador concreto que crea tarjetas Visa. Hereda de CreadorTarjeta. */
+/**
+ * Constructor concreto (patrón Builder) que arma tarjetas Visa: crea una {@link TarjetaVisa} y le aplica los
+ * pasos de construcción definidos en {@link CreadorTarjeta}.
+ */
 public class CreadorTarjetaVisa extends CreadorTarjeta {
 
-    /** Crea y devuelve una TarjetaCredito de la franquicia Visa (TarjetaCredito de tipo TarjetaVisa). */
+    /**
+     * {@inheritDoc}
+     *
+     * @return una {@link TarjetaVisa} con los datos normalizados
+     */
     @Override
     public TarjetaCredito crearTarjeta(String numeroTarjeta, String fechaExpiracion, String codigoSeguridad) {
-        return llenar(new TarjetaVisa(), numeroTarjeta, fechaExpiracion, codigoSeguridad);
+        return construir(new TarjetaVisa(), numeroTarjeta, fechaExpiracion, codigoSeguridad);
     }
 
-    /** Indica si el número de tarjeta corresponde a la franquicia de este creador (empieza por 4). */
+    /**
+     * {@inheritDoc} Prefijos de Visa: empieza por 4.
+     */
     @Override
     public boolean reconoce(String numeroTarjeta) {
         String numero = limpiar(numeroTarjeta);

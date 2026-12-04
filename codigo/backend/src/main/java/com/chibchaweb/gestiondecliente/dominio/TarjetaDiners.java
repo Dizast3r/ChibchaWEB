@@ -3,6 +3,7 @@ package com.chibchaweb.gestiondecliente.dominio;
 /** Tarjeta de crédito de la franquicia Diners. Hereda de TarjetaCredito y redefine los pasos de validación propios de la franquicia. Es creada por CreadorTarjetaDiners. */
 public class TarjetaDiners extends TarjetaCredito {
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TarjetaDiners() {
     }
 

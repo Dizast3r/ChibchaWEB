@@ -4,16 +4,23 @@ import com.chibchaweb.autorizaciondeusuario.dominio.Usuario;
 import java.util.UUID;
 
 /**
- * Entidad que representa al cliente que contrata servicios de hosting y dominio. Contiene su tarjeta de crédito (composición) y se vincula con su usuario de acceso.
+ * Cliente que contrata servicios de hosting y dominio.
+ *
+ * <p>Su tarjeta de crédito es parte de él (composición): no existe una tarjeta sin su cliente. Se vincula
+ * con la cuenta ({@link Usuario}) con la que inicia sesión.</p>
  */
 public class Cliente {
 
+    /** Apellidos del cliente. Rango: texto no vacío. */
+    private String apellidos;
     /** Cédula del cliente. Rango: Texto no vacío (solo dígitos). */
     private String cedula;
     /** Dirección de residencia o contacto del cliente. Rango: Texto no vacío. */
     private String direccion;
     /** Identificador único del cliente. Rango: UUID válido. */
     private UUID idCliente;
+    /** Nombres del cliente. Rango: texto no vacío. */
+    private String nombres;
     /** Tarjeta de crédito del cliente (composición). Rango: Referencia a un objeto TarjetaCredito existente (no nula). */
     private TarjetaCredito tarjeta;
     /** Teléfono de contacto del cliente. Rango: Número telefónico válido (p. ej. +57 312 456 7890). */
@@ -23,7 +30,29 @@ public class Cliente {
     /** Cuenta de acceso del cliente (asociación -usuario). Rango: Referencia a un objeto Usuario existente (no nula). */
     private Usuario usuario;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Cliente() {
+    }
+
+    /** Devuelve el valor del atributo apellidos. */
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    /** Asigna el valor del atributo apellidos. */
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
+    }
+
+    /** Devuelve el valor del atributo nombres. */
+    public String getNombres() {
+        return nombres;
+    }
+
+    /** Asigna el valor del atributo nombres. */
+    public void setNombres(String nombres) {
+        this.nombres = nombres;
     }
 
     /** Devuelve el valor del atributo cedula. */

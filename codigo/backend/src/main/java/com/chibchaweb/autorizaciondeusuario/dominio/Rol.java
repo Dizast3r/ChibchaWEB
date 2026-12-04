@@ -1,7 +1,5 @@
 package com.chibchaweb.autorizaciondeusuario.dominio;
 
-import com.chibchaweb.autorizaciondeusuario.mappers.RolMapper;
-import com.chibchaweb.gestiondecliente.dominio.Cliente;
 
 import java.util.UUID;
 import java.util.Vector;
@@ -18,6 +16,7 @@ public class Rol {
     /** Permisos asociados al rol (asociación -permisos del diagrama). Rango: colección de 0 o más objetos Permiso. */
     private Vector<Permiso> permisos = new Vector<>();
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Rol() {
     }
 

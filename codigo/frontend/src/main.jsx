@@ -5,9 +5,9 @@ import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
-import './estilos.css';
+import './comun/estilos.css';
 import App from './App.jsx';
-import { ProveedorSesion } from './sesion.jsx';
+import { ProveedorSesion } from './comun/sesion.jsx';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

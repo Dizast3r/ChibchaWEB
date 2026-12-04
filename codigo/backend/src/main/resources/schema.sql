@@ -1,4 +1,4 @@
--- Modelo relacional de ChibchaWeb (sección 8 del documento). PostgreSQL.
+-- Modelo relacional de ChibchaWeb para PostgreSQL.
 -- Es idempotente: se puede ejecutar en cada arranque. Las sentencias terminan con el separador configurado en application.properties.
 
 DO $$ BEGIN CREATE TYPE estado_solicitud_cliente AS ENUM ('PENDIENTE', 'APROBADA', 'RECHAZADA'); EXCEPTION WHEN duplicate_object THEN NULL; END $$^;
@@ -47,6 +47,8 @@ CREATE TABLE IF NOT EXISTS cliente (
     id_cliente                uuid PRIMARY KEY,
     id_usuario                uuid NOT NULL UNIQUE REFERENCES usuario (id_usuario),
     cedula                    character varying(15) NOT NULL UNIQUE,
+    nombres                   character varying(80) NOT NULL DEFAULT '',
+    apellidos                 character varying(80) NOT NULL DEFAULT '',
     direccion                 character varying(150) NOT NULL,
     telefono                  character varying(25) NOT NULL,
     url_sitio_web             character varying(150) NOT NULL,
@@ -55,6 +57,10 @@ CREATE TABLE IF NOT EXISTS cliente (
     tarjeta_fecha_expiracion  character varying(5),
     tarjeta_codigo_seguridad  character varying(4)
 )^;
+
+-- Bases creadas antes de que el cliente tuviera nombres y apellidos
+ALTER TABLE cliente ADD COLUMN IF NOT EXISTS nombres character varying(80) NOT NULL DEFAULT ''^;
+ALTER TABLE cliente ADD COLUMN IF NOT EXISTS apellidos character varying(80) NOT NULL DEFAULT ''^;
 
 CREATE TABLE IF NOT EXISTS paquete_hosting (
     id_paquete_hosting  uuid PRIMARY KEY,

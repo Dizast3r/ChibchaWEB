@@ -1,8 +1,7 @@
 package com.chibchaweb.autorizaciondeusuario.dominio;
 
-import com.chibchaweb.gestiondecliente.dominio.Cliente;
-import com.chibchaweb.gestionempleado.dominio.Empleado;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.UUID;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
@@ -20,15 +19,16 @@ public class Usuario {
     /** Rol asignado al usuario. Rango: Referencia a un objeto Rol existente (no nula). */
     private Rol rol;
 
-    /** Codificador BCrypt de Spring Security: genera una sal aleatoria por contraseña y la guarda dentro del propio hash (RNF-4). */
+    /** Codificador BCrypt de Spring Security: genera una sal aleatoria por contraseña y la guarda dentro del propio hash. */
     private static final BCryptPasswordEncoder CODIFICADOR = new BCryptPasswordEncoder();
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Usuario() {
     }
 
     /**
      * Encripta la contraseña recibida con BCrypt y guarda el resultado en contraseñaHash.
-     * La contraseña en texto plano nunca se almacena (RNF-4).
+     * La contraseña en texto plano nunca se almacena.
      */
     public void encriptarContraseña(String contraseña) {
         this.contraseñaHash = CODIFICADOR.encode(contraseña);
@@ -42,7 +42,11 @@ public class Usuario {
         return contraseña != null && contraseñaHash != null && CODIFICADOR.matches(contraseña, contraseñaHash);
     }
 
-    /** Devuelve el valor del atributo contraseñaHash. */
+    /**
+     * Devuelve el hash BCrypt de la contraseña. Se excluye del JSON para que nunca salga del servidor,
+     * aunque un {@code Usuario} llegara a serializarse por error.
+     */
+    @JsonIgnore
     public String getContraseñaHash() {
         return contraseñaHash;
     }

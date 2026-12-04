@@ -3,6 +3,7 @@ package com.chibchaweb.gestiondecliente.dominio;
 /** Tarjeta de crédito de la franquicia Visa. Hereda de TarjetaCredito y redefine los pasos de validación propios de la franquicia. Es creada por CreadorTarjetaVisa. */
 public class TarjetaVisa extends TarjetaCredito {
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TarjetaVisa() {
     }
 

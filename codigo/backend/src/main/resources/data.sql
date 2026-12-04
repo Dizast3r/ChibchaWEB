@@ -1,5 +1,5 @@
 -- Datos iniciales: roles, permisos (módulo al que entra cada rol), paquetes de hosting y una cuenta por rol interno.
--- Contraseña de las cuentas internas: Chibcha2026*  (se guarda solo su hash BCrypt, que incluye la sal, RNF-4)
+-- Contraseña de las cuentas internas: Chibcha2026*  (se guarda solo su hash BCrypt, que incluye la sal)
 
 INSERT INTO rol (id_rol, nombre) VALUES
     ('10000000-0000-0000-0000-000000000001', 'Cliente'),

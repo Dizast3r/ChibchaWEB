@@ -7,6 +7,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ChibchaWebApplication {
 
+    /**
+     * Arranca la aplicación Spring Boot.
+     *
+     * @param args argumentos de la línea de comandos
+     */
     public static void main(String[] args) {
         SpringApplication.run(ChibchaWebApplication.class, args);
     }

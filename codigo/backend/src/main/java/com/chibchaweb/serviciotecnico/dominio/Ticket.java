@@ -26,6 +26,7 @@ public class Ticket {
     /** Título del problema. Rango: Texto no vacío. */
     private String titulo;
 
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Ticket() {
     }
 

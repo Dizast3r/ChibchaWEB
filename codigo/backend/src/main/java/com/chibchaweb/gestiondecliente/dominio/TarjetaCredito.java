@@ -4,9 +4,14 @@ import java.time.YearMonth;
 import java.util.UUID;
 
 /**
- * Plantilla (patrón Template Method) de las tarjetas de crédito con las que el cliente paga sus servicios.
- * Guarda los datos de la tarjeta, define los pasos de validación y expone el método final esTarjetaValida().
- * Solo existe como parte de un Cliente (composición).
+ * Tarjeta de crédito con la que el cliente paga sus servicios. Solo existe como parte de un
+ * {@link Cliente} (composición).
+ *
+ * <p>Aplica el patrón Template Method: {@link #esTarjetaValida()} es el método plantilla, declarado
+ * {@code final}, que fija el orden de los pasos de validación. Los pasos que son iguales para todas las
+ * franquicias (caracteres, suma de Luhn y fecha) se implementan aquí; los que cambian según la franquicia
+ * (prefijo y cantidad de dígitos) los redefine cada subclase. Las subclases las construyen los
+ * constructores de tarjetas ({@link CreadorTarjeta}).</p>
  */
 public class TarjetaCredito {
 
@@ -19,6 +24,8 @@ public class TarjetaCredito {
     /** Número de la tarjeta. Rango: texto numérico válido. */
     private String numeroTarjeta;
 
+    /** Constructor vacío; los datos los asigna un {@link CreadorTarjeta}. */
+    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TarjetaCredito() {
     }
 
@@ -59,8 +66,10 @@ public class TarjetaCredito {
     }
 
     /**
-     * Método plantilla: determina si la tarjeta es válida combinando los pasos anteriores.
-     * Es final, por lo que las subclases no pueden redefinirlo.
+     * Método plantilla: ejecuta los pasos de validación en orden y se detiene en el primero que falla.
+     * Es {@code final} para que ninguna franquicia cambie el orden ni se salte un paso.
+     *
+     * @return {@code true} si la tarjeta pasa todos los pasos
      */
     public final boolean esTarjetaValida() {
         return tieneCaracteresValidos()

@@ -9,7 +9,7 @@ RUN mvn -q -B -DskipTests package
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=compilacion /app/target/chibchaweb-backend-1.0.0.jar app.jar
-# Carpeta donde VisitorRegistroDominio deja los XML enviados a los registradores (CLT-09)
+# Carpeta donde VisitorRegistroDominio deja los XML enviados a los registradores
 RUN mkdir -p /app/registradores
 EXPOSE 8080
 ENTRYPOINT ["java", "-Dchibchaweb.registradores.dir=/app/registradores", "-jar", "app.jar"]
