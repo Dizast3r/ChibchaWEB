@@ -47,12 +47,11 @@ codigo/
 │       │   └── data.sql        roles, permisos, paquetes y cuentas iniciales
 │       └── java/com/chibchaweb/
 │           ├── ChibchaWebApplication.java
-│           ├── comun/          Mensaje y ManejadorErrores (compartidos)
 │           └── <módulo>/
 │               ├── controladores/   controlador REST del módulo
 │               ├── servicios/       interfaz Service, su ServiceImp y el validador
 │               ├── dominio/         entidades, enumeraciones y clases de los patrones
-│               ├── mapeo/           Mappers (JdbcTemplate) y convertidores dominio → DTO
+│               ├── mapeo/           Mappers (JdbcTemplate)
 │               └── dtos/            DTO del módulo
 └── frontend/
     ├── Dockerfile, nginx.conf, vite.config.js
@@ -66,36 +65,37 @@ codigo/
             └── paginas/             una pantalla por archivo
 ```
 
-Los módulos del backend son `autorizaciondeusuario`, `portalcliente`, `gestiondecliente`, `gestionempleado`, `gestiondeusuario` y `serviciotecnico`. `gestiondeusuario` solo tiene `controladores` y `servicios`, porque trabaja con el `Usuario`, el `Rol` y los mappers de `autorizaciondeusuario`. `portalcliente` no tiene `dtos`: el modelo no define DTO propios para él y responde con `ClienteDTO` y `TicketDTO`.
+Los módulos del backend son `autorizaciondeusuario`, `portalcliente`, `gestiondecliente`, `gestionempleado`, `gestiondeusuario` y `serviciotecnico`. `gestiondeusuario` solo tiene `controladores` y `servicios`, porque trabaja con el `Usuario`, el `Rol` y los mappers de `autorizaciondeusuario`. `portalcliente` y `gestiondecliente` no tienen `dtos`, porque en los diagramas del modelo no aparece ningún DTO para ellos: responden con las entidades `Cliente` y `SolicitudCliente`.
 
 ### Responsabilidad de cada capa del backend
 
 - **controladores**: reciben la petición HTTP, arman los objetos de entrada y llaman solo a la interfaz `Service` de su módulo. No tienen reglas de negocio, salvo el bloqueo por intentos de inicio de sesión (ver `JUSTIFICACIONES.md`).
-- **servicios**: la interfaz `Service` es la fachada del módulo. El `ServiceImp` coordina las validaciones, los mappers y los convertidores. El validador agrupa las reglas de los datos de entrada.
+- **servicios**: la interfaz `Service` es la fachada del módulo. El `ServiceImp` coordina las validaciones y los mappers. El validador agrupa las reglas de los datos de entrada.
 - **dominio**: las clases del modelo de dominio, con sus atributos, getters y setters. Aquí viven los patrones Visitor, Template Method y Builder.
-- **mapeo**: dos tipos de componentes, separados a propósito:
-  - Los **Mappers** (`ClienteMapper`, `TicketMapper`…) convierten entre la base de datos y el dominio. Usan `JdbcTemplate` con SQL escrito a mano y un `RowMapper` por fila (los métodos `leer` o `convertirFila`).
-  - Los **convertidores** (`ClienteConvertidor`, `UsuarioConvertidor`, `EmpleadoConvertidor`, `TicketConvertidor`) convierten del dominio a los DTO. No acceden a la base de datos.
-- **dtos**: los objetos que se envían a la interfaz. Nunca llevan la contraseña ni el código de seguridad de la tarjeta.
+- **mapeo**: los **Mappers** del modelo (`ClienteMapper`, `TicketMapper`…) convierten entre la base de datos y el dominio. Usan `JdbcTemplate` con SQL escrito a mano; cada consulta convierte sus filas en objetos con un `RowMapper` (una lambda de Spring JDBC).
+- **dtos**: los DTO que aparecen en los diagramas del modelo (`CredencialesInicioDTO`, `CredencialesRegistroDTO`, `UsuarioDTO`, `EmpleadoDTO`, `TicketDTO`). Ninguno de los que salen del servidor lleva la contraseña.
+
+El código solo tiene las clases, atributos y operaciones del modelo estructural. Lo único que no está en el modelo son los controladores REST y la clase de arranque de Spring Boot, que el modelo no representa porque son la entrada HTTP (ver `JUSTIFICACIONES.md`).
 
 ### Conversión a DTO
 
-Spring no convierte entidades a DTO por sí solo: Jackson solo serializa el objeto que el controlador devuelve. Se evaluaron tres opciones:
+Spring no convierte entidades a DTO por sí solo: Jackson solo serializa el objeto que el controlador devuelve. Para no agregar clases que no están en el modelo, la copia se hace con una herramienta nativa del framework: **`BeanUtils.copyProperties` de Spring** (`org.springframework.beans`, incluida en Spring Boot). Copia todos los atributos que tienen el mismo nombre y tipo en la entidad y en el DTO, sin dependencias nuevas como MapStruct o ModelMapper.
 
-| Opción | Ventaja | Desventaja |
+| Entidad → DTO | Dónde se copia | Qué se asigna aparte |
 |---|---|---|
-| MapStruct | Genera el código en compilación | Agrega una dependencia y un procesador de anotaciones al `pom.xml`, y la lógica (enmascarar la tarjeta, calcular `escalable`) termina en anotaciones o métodos por defecto |
-| ModelMapper | Poco código | Funciona por reflexión y por nombres: un campo renombrado falla en ejecución, no al compilar |
-| Convertidores escritos a mano | Sin dependencias, errores detectados al compilar, reglas explícitas | Más líneas de código |
+| `Usuario` → `UsuarioDTO` | `AutorizacionUsuarioServiceImp.iniciarSesion` | Nada: `idUsuario`, `correo` y `rol` coinciden. El hash no se copia porque el DTO no lo tiene. |
+| `Ticket` → `TicketDTO` | `ServicioTecnicoServiceImp.consultarTickets` | La fecha (de `Date` a texto `yyyy-MM-dd HH:mm`), `correoSolicitante` (del usuario del cliente) y `escalable` (de `ValidadorServicioTecnico.sePuedeEscalar`). |
+| `Empleado` → `EmpleadoDTO` | `GestionEmpleadoController`, porque `GestionEmpleadoService` devuelve la entidad | `correo` (del usuario del empleado). |
+| `Ticket` → `TicketDTO` (tickets del cliente) | `PortalClienteController`, porque `buscarTicketsCliente` devuelve entidades | La fecha y `correoSolicitante`; `escalable` queda en `false` porque el cliente no escala tickets. |
 
-Se eligieron **convertidores escritos a mano** (`@Component` en `mapeo/`), porque son pocos DTO y varios necesitan reglas propias: la tarjeta se enmascara (`**** 1111`), la franquicia sale de la subclase, la fecha del ticket se formatea y `escalable` depende de la regla del validador.
+Los clientes se envían como la entidad `Cliente`. El código de seguridad de la tarjeta y el hash de la contraseña están marcados con `@JsonIgnore` de Jackson, así que no salen del servidor; la interfaz muestra solo los últimos 4 dígitos de la tarjeta.
 
 ## Patrones de diseño en el código
 
 | Patrón | Clases | Cómo se aplica |
 |---|---|---|
-| Facade | Cada `Service` y su `ServiceImp` | El controlador solo conoce la interfaz `Service`. Detrás de ella, el `ServiceImp` coordina validadores, mappers y convertidores. |
-| Builder | `CreadorTarjeta` (abstracto), `CreadorTarjetaVisa`, `CreadorTarjetaMasterCard`, `CreadorTarjetaDiners` | Cada constructor concreto arma la tarjeta de su franquicia con los mismos pasos (`asignarNumero`, `asignarFechaExpiracion`, `asignarCodigoSeguridad`). El director (`PortalClienteServiceImp` al registrar, `TarjetaCreditoMapper` al leer) escoge el constructor con `reconoce(numero)` y llama a `crearTarjeta`. |
+| Facade | Cada `Service` y su `ServiceImp` | El controlador solo conoce la interfaz `Service`. Detrás de ella, el `ServiceImp` coordina validadores y mappers. |
+| Builder | `CreadorTarjeta` (abstracto), `CreadorTarjetaVisa`, `CreadorTarjetaMasterCard`, `CreadorTarjetaDiners` | Cada constructor concreto implementa `crearTarjeta` para armar la tarjeta de su franquicia y `reconoce` para saber si un número le corresponde. El director (`PortalClienteServiceImp` al registrar; `ClienteMapper` y `TarjetaCreditoMapper` al leer) escoge el constructor con `reconoce(numero)` y llama a `crearTarjeta`. |
 | Template Method | `TarjetaCredito` y sus subclases | `esTarjetaValida()` es `final` y fija el orden de los pasos. Cada franquicia redefine solo `esPrefijoValido()` y `esTotalDigitosValido()`. |
 | Visitor | `Dominio`, `DominioVisitor`, `RegistroDominio`, `VisitorRegistroDominio` | `RegistroDominio.aceptar(visitante)` delega en `visitar`, que convierte el registro a XML y lo envía a los registradores. |
 
@@ -174,12 +174,12 @@ Los clientes se crean desde **Registrarse**. Tarjetas de prueba, con cualquier f
 
 | Método | Ruta | Operación del Service |
 |---|---|---|
-| POST | `/api/autorizacion/iniciar-sesion` | `iniciarSesion(CredencialesDTO)` |
-| POST | `/api/autorizacion/registro` | `registrarUsuarioCliente(CredencialesDTO)` |
+| POST | `/api/autorizacion/iniciar-sesion` | `iniciarSesion(CredencialesInicioDTO)` |
+| POST | `/api/autorizacion/registro` | `registrarUsuarioCliente(CredencialesRegistroDTO)` |
 | GET | `/api/portal-cliente/cliente?idUsuario=` | `getDatosCliente` |
 | POST | `/api/portal-cliente/cliente` | `crearCliente` |
 | POST | `/api/portal-cliente/solicitudes` | `crearSolicitudCliente` |
-| GET | `/api/portal-cliente/tickets?idCliente=` | `consultarTicketsCliente` |
+| GET | `/api/portal-cliente/tickets?idCliente=` | `buscarTicketsCliente` |
 | POST | `/api/portal-cliente/reportes` | `reportarProblemaSitioWeb` |
 | POST | `/api/portal-cliente/registro-dominio` | `solicitarRegistroDominio` |
 | GET | `/api/gestion-clientes/clientes` | `consultarClientes` |
@@ -187,13 +187,13 @@ Los clientes se crean desde **Registrarse**. Tarjetas de prueba, con cualquier f
 | PUT | `/api/gestion-clientes/clientes` | `modificarCliente` |
 | GET | `/api/gestion-empleados/empleados` | `consultarEmpleados` |
 | POST | `/api/gestion-empleados/empleados` | `crearEmpleado` |
-| POST | `/api/gestion-usuarios/usuarios` | `crearUsuario` |
+| POST | `/api/gestion-usuarios/usuarios` | `crearUsuario(CredencialesRegistroDTO)` |
 | GET | `/api/servicio-tecnico/tickets` | `consultarTickets` |
 | GET | `/api/servicio-tecnico/tickets/{idTicket}` | `consultarDetallesTicket` |
 | POST | `/api/servicio-tecnico/tickets/{idTicket}/escalar` | `escalarTicket` |
 | POST | `/api/servicio-tecnico/tickets/{idTicket}/completar` | `completarTicket` |
 
-Los errores llegan como `{"mensaje": "..."}`. Los convierte `ManejadorErrores` según la excepción:
+Los errores llegan como `{"mensaje": "..."}` (un `Map` de Java, sin clase propia). Cada controlador atrapa las excepciones del servicio y responde según el tipo:
 
 | Excepción | Código HTTP | Significado |
 |---|---|---|

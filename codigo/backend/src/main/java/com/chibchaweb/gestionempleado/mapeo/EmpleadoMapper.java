@@ -4,11 +4,8 @@ import com.chibchaweb.gestionempleado.dominio.Empleado;
 
 import com.chibchaweb.autorizaciondeusuario.dominio.Usuario;
 import java.sql.Date;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.List;
 import java.util.UUID;
 import java.util.Vector;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -21,13 +18,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class EmpleadoMapper {
 
-    private static final DateTimeFormatter FORMATO = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final String CONSULTA = "SELECT e.id_empleado, e.edad, e.fecha_de_ingreso, e.puesto, e.salario, u.id_usuario, u.correo "
-            + "FROM empleado e LEFT JOIN usuario u ON u.id_usuario = e.id_usuario ";
-
     private final JdbcTemplate jdbc;
 
-    /** @param jdbc plantilla JDBC configurada por Spring Boot */
     /** @param jdbc plantilla JDBC configurada por Spring Boot */
     public EmpleadoMapper(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
@@ -38,13 +30,35 @@ public class EmpleadoMapper {
      * @return el empleado, o {@code null} si no existe
      */
     public Empleado buscarEmpleadoPorID(UUID idEmpleado) {
-        List<Empleado> encontrados = jdbc.query(CONSULTA + "WHERE e.id_empleado = ?", (rs, i) -> leer(rs), idEmpleado);
-        return encontrados.isEmpty() ? null : encontrados.get(0);
+        for (Empleado empleado : buscarTodosLosEmpleados()) {
+            if (empleado.getIdEmpleado().equals(idEmpleado)) {
+                return empleado;
+            }
+        }
+        return null;
     }
 
     /** @return todos los empleados, del ingreso más reciente al más antiguo */
     public Vector<Empleado> buscarTodosLosEmpleados() {
-        return new Vector<>(jdbc.query(CONSULTA + "ORDER BY e.fecha_de_ingreso DESC, e.puesto", (rs, i) -> leer(rs)));
+        return new Vector<>(jdbc.query("SELECT e.id_empleado, e.edad, e.fecha_de_ingreso, e.puesto, e.salario, u.id_usuario, u.correo "
+                + "FROM empleado e LEFT JOIN usuario u ON u.id_usuario = e.id_usuario ORDER BY e.fecha_de_ingreso DESC, e.puesto",
+                (rs, i) -> {
+                    Empleado empleado = new Empleado();
+                    empleado.setIdEmpleado(rs.getObject("id_empleado", UUID.class));
+                    empleado.setEdad(rs.getInt("edad"));
+                    Date ingreso = rs.getDate("fecha_de_ingreso");
+                    empleado.setFechaDeIngreso(ingreso == null ? null : ingreso.toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                    empleado.setPuesto(rs.getString("puesto"));
+                    empleado.setSalario(rs.getDouble("salario"));
+                    UUID idUsuario = rs.getObject("id_usuario", UUID.class);
+                    if (idUsuario != null) {
+                        Usuario usuario = new Usuario();
+                        usuario.setIdUsuario(idUsuario);
+                        usuario.setCorreo(rs.getString("correo"));
+                        empleado.setUsuario(usuario);
+                    }
+                    return empleado;
+                }));
     }
 
     /**
@@ -59,27 +73,8 @@ public class EmpleadoMapper {
         }
         jdbc.update("INSERT INTO empleado (id_empleado, id_usuario, edad, fecha_de_ingreso, puesto, salario) VALUES (?, ?, ?, ?, ?, ?)",
                 empleado.getIdEmpleado(), empleado.getUsuario() == null ? null : empleado.getUsuario().getIdUsuario(),
-                empleado.getEdad(), Date.valueOf(LocalDate.parse(empleado.getFechaDeIngreso(), FORMATO)),
+                empleado.getEdad(), Date.valueOf(LocalDate.parse(empleado.getFechaDeIngreso(), DateTimeFormatter.ofPattern("dd/MM/yyyy"))),
                 empleado.getPuesto(), empleado.getSalario());
-        return empleado;
-    }
-
-    /** Construye un {@link Empleado} a partir de la fila actual del resultado. */
-    private static Empleado leer(ResultSet rs) throws SQLException {
-        Empleado empleado = new Empleado();
-        empleado.setIdEmpleado(rs.getObject("id_empleado", UUID.class));
-        empleado.setEdad(rs.getInt("edad"));
-        Date ingreso = rs.getDate("fecha_de_ingreso");
-        empleado.setFechaDeIngreso(ingreso == null ? null : ingreso.toLocalDate().format(FORMATO));
-        empleado.setPuesto(rs.getString("puesto"));
-        empleado.setSalario(rs.getDouble("salario"));
-        UUID idUsuario = rs.getObject("id_usuario", UUID.class);
-        if (idUsuario != null) {
-            Usuario usuario = new Usuario();
-            usuario.setIdUsuario(idUsuario);
-            usuario.setCorreo(rs.getString("correo"));
-            empleado.setUsuario(usuario);
-        }
         return empleado;
     }
 }

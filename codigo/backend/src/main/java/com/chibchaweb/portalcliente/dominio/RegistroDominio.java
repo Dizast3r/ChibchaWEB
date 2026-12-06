@@ -19,7 +19,6 @@ public class RegistroDominio implements Dominio {
     private String telefono;
 
     /** Constructor vacío; los datos se asignan con los métodos set. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public RegistroDominio() {
     }
 

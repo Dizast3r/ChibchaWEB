@@ -20,22 +20,9 @@ public class UsuarioDTO {
     private Rol rol;
 
     /** Constructor vacío requerido por Jackson. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public UsuarioDTO() {
     }
 
-    /**
-     * Crea el DTO con todos sus datos.
-     *
-     * @param idUsuario identificador del usuario
-     * @param correo    correo electrónico
-     * @param rol       rol con sus permisos
-     */
-    public UsuarioDTO(UUID idUsuario, String correo, Rol rol) {
-        this.idUsuario = idUsuario;
-        this.correo = correo;
-        this.rol = rol;
-    }
 
     /** @return el correo electrónico */
     public String getCorreo() {

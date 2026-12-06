@@ -6,6 +6,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Objects;
+import org.springframework.web.util.HtmlUtils;
 
 /**
  * Visitante concreto (patrón Visitor) que convierte un {@link RegistroDominio} a XML y lo envía a los
@@ -18,12 +20,12 @@ import java.time.format.DateTimeFormatter;
 public class VisitorRegistroDominio implements DominioVisitor {
 
     /** Constructor sin estado: el visitante no guarda datos entre visitas. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public VisitorRegistroDominio() {
     }
 
     /**
-     * Convierte el registro a XML y lo deja en la carpeta de los registradores.
+     * Convierte el registro a XML y lo deja en la carpeta de los registradores. Los textos se escapan con
+     * {@link HtmlUtils#htmlEscape} de Spring para que caracteres como {@code &} o {@code <} no rompan el XML.
      *
      * @param dominio registro de dominio aprobado
      * @throws IllegalStateException si no se pudo escribir el archivo
@@ -32,11 +34,11 @@ public class VisitorRegistroDominio implements DominioVisitor {
     public void visitar(RegistroDominio dominio) {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
                 + "<registroDominio>\n"
-                + "  <nombreDominio>" + escapar(dominio.getNombreDominio()) + "</nombreDominio>\n"
+                + "  <nombreDominio>" + HtmlUtils.htmlEscape(Objects.toString(dominio.getNombreDominio(), ""), "UTF-8") + "</nombreDominio>\n"
                 + "  <propietario>\n"
-                + "    <nombreCompleto>" + escapar(dominio.getNombreCompleto()) + "</nombreCompleto>\n"
-                + "    <correo>" + escapar(dominio.getCorreo()) + "</correo>\n"
-                + "    <telefono>" + escapar(dominio.getTelefono()) + "</telefono>\n"
+                + "    <nombreCompleto>" + HtmlUtils.htmlEscape(Objects.toString(dominio.getNombreCompleto(), ""), "UTF-8") + "</nombreCompleto>\n"
+                + "    <correo>" + HtmlUtils.htmlEscape(Objects.toString(dominio.getCorreo(), ""), "UTF-8") + "</correo>\n"
+                + "    <telefono>" + HtmlUtils.htmlEscape(Objects.toString(dominio.getTelefono(), ""), "UTF-8") + "</telefono>\n"
                 + "  </propietario>\n"
                 + "  <fechaSolicitud>" + LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME) + "</fechaSolicitud>\n"
                 + "</registroDominio>\n";
@@ -48,13 +50,5 @@ public class VisitorRegistroDominio implements DominioVisitor {
         } catch (IOException e) {
             throw new IllegalStateException("No se pudo enviar el archivo XML al registrador de dominios", e);
         }
-    }
-
-    /** Escapa los caracteres especiales de XML. */
-    private static String escapar(String texto) {
-        if (texto == null) {
-            return "";
-        }
-        return texto.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;");
     }
 }

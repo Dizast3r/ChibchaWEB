@@ -30,7 +30,6 @@ public class TicketDTO {
     private String titulo;
 
     /** Constructor vacío requerido por Jackson. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TicketDTO() {
     }
 

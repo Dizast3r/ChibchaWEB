@@ -10,7 +10,13 @@ public class TarjetaMasterCard extends TarjetaCredito {
     /** Verifica que el número comience con un prefijo válido de MasterCard: 51-55 o 2221-2720 (MasterCard). */
     @Override
     public boolean esPrefijoValido() {
-        return getNumeroTarjeta() != null && CreadorTarjetaMasterCard.tienePrefijoMasterCard(getNumeroTarjeta());
+        String numero = getNumeroTarjeta();
+        if (numero == null || numero.length() < 4 || !numero.matches("^\\d+$")) {
+            return false;
+        }
+        int dos = Integer.parseInt(numero.substring(0, 2));
+        int cuatro = Integer.parseInt(numero.substring(0, 4));
+        return (dos >= 51 && dos <= 55) || (cuatro >= 2221 && cuatro <= 2720);
     }
 
     /** Verifica que el número tenga la cantidad de dígitos válida para MasterCard. */

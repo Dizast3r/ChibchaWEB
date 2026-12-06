@@ -4,31 +4,35 @@ import com.chibchaweb.serviciotecnico.dominio.EstadoTicket;
 import com.chibchaweb.serviciotecnico.dominio.NivelDePrioridad;
 import com.chibchaweb.serviciotecnico.dominio.Ticket;
 import com.chibchaweb.serviciotecnico.dtos.TicketDTO;
-import com.chibchaweb.serviciotecnico.mapeo.TicketConvertidor;
 import com.chibchaweb.serviciotecnico.mapeo.TicketMapper;
+import java.text.SimpleDateFormat;
 import java.util.UUID;
 import java.util.Vector;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 /**
  * Implementación de {@link ServicioTecnicoService}: aplica las reglas de {@link ValidadorServicioTecnico},
  * guarda los cambios con {@link TicketMapper} y entrega los tickets como {@link TicketDTO}.
+ *
+ * <p>La copia del ticket al DTO la hace {@link BeanUtils#copyProperties} de Spring, que copia los
+ * atributos con el mismo nombre y tipo (identificador, título, descripción, observaciones, estado y
+ * prioridad). Los tres atributos que cambian de forma se asignan aparte: la fecha se convierte a texto
+ * {@code yyyy-MM-dd HH:mm}, el solicitante se reduce a su correo y {@code escalable} sale de
+ * {@link ValidadorServicioTecnico#sePuedeEscalar(Ticket)}.</p>
  */
 @Service
 public class ServicioTecnicoServiceImp implements ServicioTecnicoService {
 
     private final TicketMapper ticketMapper;
-    private final TicketConvertidor convertidor;
     private final ValidadorServicioTecnico validador;
 
     /**
      * @param ticketMapper acceso a la tabla de tickets
-     * @param convertidor  conversión de tickets a DTO
      * @param validador    reglas para completar y escalar tickets
      */
-    public ServicioTecnicoServiceImp(TicketMapper ticketMapper, TicketConvertidor convertidor, ValidadorServicioTecnico validador) {
+    public ServicioTecnicoServiceImp(TicketMapper ticketMapper, ValidadorServicioTecnico validador) {
         this.ticketMapper = ticketMapper;
-        this.convertidor = convertidor;
         this.validador = validador;
     }
 
@@ -44,15 +48,27 @@ public class ServicioTecnicoServiceImp implements ServicioTecnicoService {
 
     @Override
     public TicketDTO consultarDetallesTicket(UUID idTicket) {
-        Ticket ticket = ticketMapper.buscarTicket(idTicket);
-        return ticket == null ? null : convertidor.aDTO(ticket, validador.sePuedeEscalar(ticket));
+        for (TicketDTO ticketDTO : consultarTickets()) {
+            if (ticketDTO.getIdTicket().equals(idTicket)) {
+                return ticketDTO;
+            }
+        }
+        return null;
     }
 
     @Override
     public Vector<TicketDTO> consultarTickets() {
         Vector<TicketDTO> tickets = new Vector<>();
         for (Ticket ticket : ticketMapper.listarTickets()) {
-            tickets.add(convertidor.aDTO(ticket, validador.sePuedeEscalar(ticket)));
+            TicketDTO ticketDTO = new TicketDTO();
+            BeanUtils.copyProperties(ticket, ticketDTO);
+            // SimpleDateFormat no es seguro entre hilos, por eso se crea uno en cada conversión.
+            ticketDTO.setFechaCreacion(ticket.getFechaCreacion() == null ? null
+                    : new SimpleDateFormat("yyyy-MM-dd HH:mm").format(ticket.getFechaCreacion()));
+            ticketDTO.setCorreoSolicitante(ticket.getSolicitante() == null || ticket.getSolicitante().getUsuario() == null
+                    ? null : ticket.getSolicitante().getUsuario().getCorreo());
+            ticketDTO.setEscalable(validador.sePuedeEscalar(ticket));
+            tickets.add(ticketDTO);
         }
         return tickets;
     }

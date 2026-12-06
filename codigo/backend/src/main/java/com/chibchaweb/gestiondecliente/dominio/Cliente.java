@@ -31,7 +31,6 @@ public class Cliente {
     private Usuario usuario;
 
     /** Constructor vacío; los datos se asignan con los métodos set. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public Cliente() {
     }
 

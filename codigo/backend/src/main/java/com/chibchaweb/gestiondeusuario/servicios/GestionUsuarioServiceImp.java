@@ -2,7 +2,7 @@ package com.chibchaweb.gestiondeusuario.servicios;
 
 import com.chibchaweb.autorizaciondeusuario.dominio.Rol;
 import com.chibchaweb.autorizaciondeusuario.dominio.Usuario;
-import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesDTO;
+import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesRegistroDTO;
 import com.chibchaweb.autorizaciondeusuario.mapeo.RolMapper;
 import com.chibchaweb.autorizaciondeusuario.mapeo.UsuarioMapper;
 import org.springframework.stereotype.Service;
@@ -34,13 +34,13 @@ public class GestionUsuarioServiceImp implements GestionUsuarioService {
 
     @Override
     @Transactional
-    public boolean crearUsuario(CredencialesDTO credencialesCreacion, String nombreRol) {
-        if (!validador.esDatosCreacionValido(credencialesCreacion) || nombreRol == null || nombreRol.isBlank()) {
+    public boolean crearUsuario(CredencialesRegistroDTO credencialesCreacion) {
+        if (!validador.esDatosCreacionValido(credencialesCreacion)) {
             throw new IllegalArgumentException("El correo, la contraseña (mínimo 8 caracteres) o el rol no son válidos");
         }
-        Rol rol = rolMapper.buscarRol(nombreRol.trim());
+        Rol rol = rolMapper.buscarRol(credencialesCreacion.getNombreRol().trim());
         if (rol == null) {
-            throw new IllegalArgumentException("El rol " + nombreRol + " no existe");
+            throw new IllegalArgumentException("El rol " + credencialesCreacion.getNombreRol() + " no existe");
         }
         String correo = credencialesCreacion.getCorreo().trim().toLowerCase();
         if (usuarioMapper.buscarPorCorreo(correo) != null) {

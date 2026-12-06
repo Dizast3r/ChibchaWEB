@@ -1,9 +1,8 @@
 package com.chibchaweb.portalcliente.mapeo;
 
-import com.chibchaweb.gestiondecliente.mapeo.ClienteMapper;
+import com.chibchaweb.gestiondecliente.dominio.Cliente;
+import com.chibchaweb.portalcliente.dominio.PaqueteHosting;
 import com.chibchaweb.portalcliente.dominio.SolicitudCliente;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
 import java.util.Vector;
@@ -12,21 +11,14 @@ import org.springframework.stereotype.Component;
 
 /**
  * Acceso a datos de las solicitudes de hosting de los clientes (tabla {@code solicitud_cliente}) mediante
- * {@link JdbcTemplate}. Al leer una solicitud también carga su paquete y su cliente.
+ * {@link JdbcTemplate}. Al leer una solicitud carga también su paquete; del cliente solo carga el
+ * identificador, porque las solicitudes siempre se consultan para un cliente ya conocido.
  */
 @Component
 public class SolicitudClienteMapper {
 
-    private static final String CONSULTA = "SELECT s.id_solicitud_cliente, s.plan_de_pago::text AS plan_de_pago, s.estado::text AS estado, "
-            + "p.id_paquete_hosting, p.nombre, p.descripcion, p.precio, "
-            + "c.id_cliente, c.cedula, c.nombres, c.apellidos, c.direccion, c.telefono, c.url_sitio_web, c.tarjeta_id, c.tarjeta_numero, "
-            + "c.tarjeta_fecha_expiracion, c.tarjeta_codigo_seguridad, u.id_usuario, u.correo "
-            + "FROM solicitud_cliente s JOIN paquete_hosting p ON p.id_paquete_hosting = s.id_paquete_hosting "
-            + "JOIN cliente c ON c.id_cliente = s.id_cliente JOIN usuario u ON u.id_usuario = c.id_usuario ";
-
     private final JdbcTemplate jdbc;
 
-    /** @param jdbc plantilla JDBC configurada por Spring Boot */
     /** @param jdbc plantilla JDBC configurada por Spring Boot */
     public SolicitudClienteMapper(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
@@ -46,19 +38,55 @@ public class SolicitudClienteMapper {
 
     /**
      * @param idSolicitudCliente identificador de la solicitud
-     * @return la solicitud con su paquete y su cliente, o {@code null} si no existe
+     * @return la solicitud con su paquete, o {@code null} si no existe
      */
     public SolicitudCliente buscarSolicitudCliente(UUID idSolicitudCliente) {
-        List<SolicitudCliente> encontradas = jdbc.query(CONSULTA + "WHERE s.id_solicitud_cliente = ?", (rs, i) -> leer(rs), idSolicitudCliente);
+        List<SolicitudCliente> encontradas = jdbc.query("SELECT s.id_solicitud_cliente, s.id_cliente, s.plan_de_pago::text AS plan_de_pago, "
+                + "s.estado::text AS estado, p.id_paquete_hosting, p.nombre, p.descripcion, p.precio FROM solicitud_cliente s "
+                + "JOIN paquete_hosting p ON p.id_paquete_hosting = s.id_paquete_hosting WHERE s.id_solicitud_cliente = ?", (rs, i) -> {
+                    PaqueteHosting paquete = new PaqueteHosting();
+                    paquete.setIdPaqueteHosting(rs.getObject("id_paquete_hosting", UUID.class));
+                    paquete.setNombre(rs.getString("nombre"));
+                    paquete.setDescripcion(rs.getString("descripcion"));
+                    paquete.setPrecio(rs.getDouble("precio"));
+                    Cliente cliente = new Cliente();
+                    cliente.setIdCliente(rs.getObject("id_cliente", UUID.class));
+                    SolicitudCliente solicitud = new SolicitudCliente();
+                    solicitud.setIdSolicitudCliente(rs.getObject("id_solicitud_cliente", UUID.class));
+                    solicitud.setPlanDePago(rs.getString("plan_de_pago"));
+                    solicitud.setEstado(rs.getString("estado"));
+                    solicitud.setPaqueteHosting(paquete);
+                    solicitud.setCliente(cliente);
+                    return solicitud;
+                }, idSolicitudCliente);
         return encontradas.isEmpty() ? null : encontradas.get(0);
     }
 
     /**
+     * Lee las solicitudes de un cliente.
+     *
      * @param idCliente identificador del cliente
-     * @return todas las solicitudes de ese cliente; vacía si no tiene
+     * @return todas las solicitudes de ese cliente, ordenadas por paquete; vacía si no tiene
      */
-    public Vector<SolicitudCliente> buscarSolicitudesPorCliente(UUID idCliente) {
-        return new Vector<>(jdbc.query(CONSULTA + "WHERE s.id_cliente = ? ORDER BY p.nombre", (rs, i) -> leer(rs), idCliente));
+    public Vector<SolicitudCliente> buscarSolicitudPorCliente(UUID idCliente) {
+        return new Vector<>(jdbc.query("SELECT s.id_solicitud_cliente, s.id_cliente, s.plan_de_pago::text AS plan_de_pago, "
+                + "s.estado::text AS estado, p.id_paquete_hosting, p.nombre, p.descripcion, p.precio FROM solicitud_cliente s "
+                + "JOIN paquete_hosting p ON p.id_paquete_hosting = s.id_paquete_hosting WHERE s.id_cliente = ? ORDER BY p.nombre", (rs, i) -> {
+                    PaqueteHosting paquete = new PaqueteHosting();
+                    paquete.setIdPaqueteHosting(rs.getObject("id_paquete_hosting", UUID.class));
+                    paquete.setNombre(rs.getString("nombre"));
+                    paquete.setDescripcion(rs.getString("descripcion"));
+                    paquete.setPrecio(rs.getDouble("precio"));
+                    Cliente cliente = new Cliente();
+                    cliente.setIdCliente(rs.getObject("id_cliente", UUID.class));
+                    SolicitudCliente solicitud = new SolicitudCliente();
+                    solicitud.setIdSolicitudCliente(rs.getObject("id_solicitud_cliente", UUID.class));
+                    solicitud.setPlanDePago(rs.getString("plan_de_pago"));
+                    solicitud.setEstado(rs.getString("estado"));
+                    solicitud.setPaqueteHosting(paquete);
+                    solicitud.setCliente(cliente);
+                    return solicitud;
+                }, idCliente));
     }
 
     /**
@@ -75,17 +103,6 @@ public class SolicitudClienteMapper {
                         + "VALUES (?, ?, ?, ?::plan_de_pago, ?::estado_solicitud_cliente)",
                 solicitud.getIdSolicitudCliente(), solicitud.getCliente().getIdCliente(), solicitud.getPaqueteHosting().getIdPaqueteHosting(),
                 solicitud.getPlanDePago(), solicitud.getEstado());
-        return solicitud;
-    }
-
-    /** Construye una {@link SolicitudCliente} a partir de la fila actual de {@link #CONSULTA}. */
-    private static SolicitudCliente leer(ResultSet rs) throws SQLException {
-        SolicitudCliente solicitud = new SolicitudCliente();
-        solicitud.setIdSolicitudCliente(rs.getObject("id_solicitud_cliente", UUID.class));
-        solicitud.setPlanDePago(rs.getString("plan_de_pago"));
-        solicitud.setEstado(rs.getString("estado"));
-        solicitud.setPaqueteHosting(PaqueteHostingMapper.leer(rs));
-        solicitud.setCliente(ClienteMapper.leer(rs));
         return solicitud;
     }
 }

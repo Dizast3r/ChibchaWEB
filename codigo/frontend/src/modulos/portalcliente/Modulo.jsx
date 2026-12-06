@@ -40,13 +40,13 @@ export function useCliente() {
 
 export const COLOR_ESTADO_TICKET = { PENDIENTE: 'naranja', COMPLETADO: '', CANCELADA: 'gris' };
 
-/** Carga los tickets que ha reportado el cliente (consultarTicketsCliente). */
+/** Carga los tickets que ha reportado el cliente (buscarTicketsCliente). */
 export function useTicketsCliente(cliente) {
   const [tickets, setTickets] = useState(null);
   const [error, setError] = useState(null);
   const cargar = () => {
     if (!cliente) return;
-    api.consultarTicketsCliente(cliente.idCliente).then((r) => {
+    api.buscarTicketsCliente(cliente.idCliente).then((r) => {
       if (r.ok) { setTickets(r.datos); setError(null); } else setError(mensajeError(r, 'No se pudieron cargar tus tickets'));
     });
   };

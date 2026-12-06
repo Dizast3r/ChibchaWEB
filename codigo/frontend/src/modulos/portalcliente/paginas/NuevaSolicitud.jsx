@@ -1,7 +1,7 @@
 import { Globe, CreditCard } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Boton, Campo, CajaInfo, Ventana, Pasos, Opciones, reglas, validar, useIntentos, ETIQUETA_PLAN } from '../../../comun/componentes.jsx';
+import { Boton, Campo, CajaInfo, Ventana, Pasos, Opciones, reglas, validar, useIntentos, ETIQUETA_PLAN, textoTarjeta } from '../../../comun/componentes.jsx';
 import { Encabezado } from '../../../comun/estructura.jsx';
 import { mensajeError } from '../../../comun/http.js';
 import { useSesion } from '../../../comun/sesion.jsx';
@@ -151,7 +151,7 @@ export function NuevaSolicitud() {
                 {cliente ? (
                   <div className="campos">
                     <Campo etiqueta="Dirección del sitio web"><input className="entrada" readOnly value={cliente.urlSitioWeb} /></Campo>
-                    <Campo etiqueta="Tarjeta registrada"><input className="entrada" readOnly value={`${cliente.tarjeta?.franquicia ?? ''} ${cliente.tarjeta?.numeroTarjeta ?? ''} · vence ${cliente.tarjeta?.fechaExpiracion ?? ''}`} /></Campo>
+                    <Campo etiqueta="Tarjeta registrada"><input className="entrada" readOnly value={textoTarjeta(cliente.tarjeta)} /></Campo>
                   </div>
                 ) : (
                   <>

@@ -26,10 +26,9 @@ import com.chibchaweb.portalcliente.mapeo.SolicitudCobroSolClienteMapper;
 import com.chibchaweb.serviciotecnico.dominio.EstadoTicket;
 import com.chibchaweb.serviciotecnico.dominio.NivelDePrioridad;
 import com.chibchaweb.serviciotecnico.dominio.Ticket;
-import com.chibchaweb.serviciotecnico.dtos.TicketDTO;
-import com.chibchaweb.serviciotecnico.mapeo.TicketConvertidor;
 import com.chibchaweb.serviciotecnico.mapeo.TicketMapper;
 import java.util.Date;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.Vector;
 import org.springframework.stereotype.Service;
@@ -42,11 +41,6 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class PortalClienteServiceImp implements PortalClienteService {
 
-    /** Constructores de tarjetas disponibles, uno por franquicia aceptada. */
-    private static final CreadorTarjeta[] CREADORES = {new CreadorTarjetaVisa(), new CreadorTarjetaMasterCard(), new CreadorTarjetaDiners()};
-    /** Longitud máxima del título que se toma de la descripción del problema. */
-    private static final int LARGO_TITULO = 60;
-
     private final ClienteMapper clienteMapper;
     private final TarjetaCreditoMapper tarjetaCreditoMapper;
     private final PaqueteHostingMapper paqueteHostingMapper;
@@ -54,7 +48,6 @@ public class PortalClienteServiceImp implements PortalClienteService {
     private final SolicitudCobroSolClienteMapper solicitudCobroSolClienteMapper;
     private final SolicitudCobroDominioMapper solicitudCobroDominioMapper;
     private final TicketMapper ticketMapper;
-    private final TicketConvertidor ticketConvertidor;
     private final ValidadorDatosPortalCliente validador;
     private final ValidacionDominioService validacionDominio;
 
@@ -66,14 +59,13 @@ public class PortalClienteServiceImp implements PortalClienteService {
      * @param solicitudCobroSolClienteMapper acceso a los cobros de hosting
      * @param solicitudCobroDominioMapper    acceso a los cobros de dominio
      * @param ticketMapper                   acceso a los tickets
-     * @param ticketConvertidor              conversión de tickets a DTO
      * @param validador                      reglas de los datos del portal
      * @param validacionDominio              decide si se aprueba una solicitud de dominio
      */
     public PortalClienteServiceImp(ClienteMapper clienteMapper, TarjetaCreditoMapper tarjetaCreditoMapper,
             PaqueteHostingMapper paqueteHostingMapper, SolicitudClienteMapper solicitudClienteMapper,
             SolicitudCobroSolClienteMapper solicitudCobroSolClienteMapper, SolicitudCobroDominioMapper solicitudCobroDominioMapper,
-            TicketMapper ticketMapper, TicketConvertidor ticketConvertidor, ValidadorDatosPortalCliente validador,
+            TicketMapper ticketMapper, ValidadorDatosPortalCliente validador,
             ValidacionDominioService validacionDominio) {
         this.clienteMapper = clienteMapper;
         this.tarjetaCreditoMapper = tarjetaCreditoMapper;
@@ -82,7 +74,6 @@ public class PortalClienteServiceImp implements PortalClienteService {
         this.solicitudCobroSolClienteMapper = solicitudCobroSolClienteMapper;
         this.solicitudCobroDominioMapper = solicitudCobroDominioMapper;
         this.ticketMapper = ticketMapper;
-        this.ticketConvertidor = ticketConvertidor;
         this.validador = validador;
         this.validacionDominio = validacionDominio;
     }
@@ -100,7 +91,20 @@ public class PortalClienteServiceImp implements PortalClienteService {
         if (getDatosCliente(idUsuario) != null) {
             throw new IllegalStateException("El usuario ya tiene un perfil de cliente");
         }
-        TarjetaCredito tarjetaCredito = construirTarjeta(tarjeta);
+        String[] datosTarjeta = tarjeta == null ? new String[0] : tarjeta.split(";");
+        if (datosTarjeta.length != 3) {
+            throw new IllegalArgumentException("Faltan datos de la tarjeta de crédito");
+        }
+        TarjetaCredito tarjetaCredito = null;
+        for (CreadorTarjeta creador : new CreadorTarjeta[] {new CreadorTarjetaVisa(), new CreadorTarjetaMasterCard(), new CreadorTarjetaDiners()}) {
+            if (creador.reconoce(datosTarjeta[0])) {
+                tarjetaCredito = creador.crearTarjeta(datosTarjeta[0], datosTarjeta[1], datosTarjeta[2]);
+                break;
+            }
+        }
+        if (tarjetaCredito == null) {
+            throw new IllegalArgumentException("La tarjeta no corresponde a Visa, MasterCard ni Diners");
+        }
         if (!tarjetaCredito.esTarjetaValida()) {
             throw new IllegalArgumentException("La tarjeta de crédito no es válida");
         }
@@ -109,12 +113,12 @@ public class PortalClienteServiceImp implements PortalClienteService {
         Usuario usuario = new Usuario();
         usuario.setIdUsuario(idUsuario);
         Cliente cliente = new Cliente();
-        cliente.setCedula(recortar(cedula));
-        cliente.setNombres(recortar(nombres));
-        cliente.setApellidos(recortar(apellidos));
-        cliente.setDireccion(recortar(direccion));
-        cliente.setTelefono(recortar(telefono));
-        cliente.setUrlSitioWeb(recortar(urlSitioWeb));
+        cliente.setCedula(Objects.toString(cedula, "").trim());
+        cliente.setNombres(Objects.toString(nombres, "").trim());
+        cliente.setApellidos(Objects.toString(apellidos, "").trim());
+        cliente.setDireccion(Objects.toString(direccion, "").trim());
+        cliente.setTelefono(Objects.toString(telefono, "").trim());
+        cliente.setUrlSitioWeb(Objects.toString(urlSitioWeb, "").trim());
         cliente.setUsuario(usuario);
         cliente.setTarjeta(tarjetaCredito);
         if (!validador.esDatosCreacionClienteValido(cliente)) {
@@ -160,17 +164,17 @@ public class PortalClienteServiceImp implements PortalClienteService {
         return solicitud;
     }
 
+    /**
+     * {@inheritDoc}
+     *
+     * @throws IllegalArgumentException si falta el identificador del cliente
+     */
     @Override
-    public Vector<TicketDTO> consultarTicketsCliente(UUID idCliente) {
+    public Vector<Ticket> buscarTicketsCliente(UUID idCliente) {
         if (idCliente == null) {
             throw new IllegalArgumentException("Falta el identificador del cliente");
         }
-        Vector<TicketDTO> tickets = new Vector<>();
-        for (Ticket ticket : ticketMapper.buscarTicketsPorCliente(idCliente)) {
-            // El cliente no puede escalar sus tickets; esa acción es solo del técnico.
-            tickets.add(ticketConvertidor.aDTO(ticket, false));
-        }
-        return tickets;
+        return ticketMapper.buscarTicketsCliente(idCliente);
     }
 
     @Override
@@ -195,7 +199,7 @@ public class PortalClienteServiceImp implements PortalClienteService {
         solicitante.setIdCliente(idCliente);
         Ticket ticket = new Ticket();
         ticket.setSolicitante(solicitante);
-        ticket.setDescripcion(recortar(descripcion));
+        ticket.setDescripcion(Objects.toString(descripcion, "").trim());
         ticket.setEstado(EstadoTicket.PENDIENTE.name());
         ticket.setPrioridad(NivelDePrioridad.BAJA.name());
         ticket.setFechaCreacion(new Date());
@@ -203,7 +207,7 @@ public class PortalClienteServiceImp implements PortalClienteService {
             throw new IllegalArgumentException("La descripción del problema debe tener al menos 10 caracteres");
         }
         String primeraLinea = ticket.getDescripcion().split("\\R", 2)[0];
-        ticket.setTitulo(primeraLinea.length() > LARGO_TITULO ? primeraLinea.substring(0, LARGO_TITULO - 3) + "..." : primeraLinea);
+        ticket.setTitulo(primeraLinea.length() > 60 ? primeraLinea.substring(0, 57) + "..." : primeraLinea);
         return ticketMapper.crearTicket(ticket) != null;
     }
 
@@ -218,11 +222,16 @@ public class PortalClienteServiceImp implements PortalClienteService {
     public boolean solicitarRegistroDominio(String correo, String nombreCompleto, String nombreDominio, String telefono) {
         RegistroDominio registro = new RegistroDominio();
         registro.setCorreo(correo == null ? null : correo.trim().toLowerCase());
-        registro.setNombreCompleto(recortar(nombreCompleto));
+        registro.setNombreCompleto(Objects.toString(nombreCompleto, "").trim());
         registro.setNombreDominio(nombreDominio == null ? null : nombreDominio.trim().toLowerCase());
-        registro.setTelefono(recortar(telefono));
+        registro.setTelefono(Objects.toString(telefono, "").trim());
 
-        Cliente cliente = buscarClientePorCorreo(registro.getCorreo());
+        Cliente cliente = null;
+        for (Cliente posible : clienteMapper.buscarTodosLosClientes()) {
+            if (posible.getUsuario() != null && posible.getUsuario().getCorreo().equalsIgnoreCase(registro.getCorreo())) {
+                cliente = posible;
+            }
+        }
         if (cliente == null) {
             throw new IllegalStateException("No hay un cliente registrado con el correo " + registro.getCorreo());
         }
@@ -244,43 +253,5 @@ public class PortalClienteServiceImp implements PortalClienteService {
             throw e;
         }
         return true;
-    }
-
-    /**
-     * Separa los datos de la tarjeta y le pide la tarjeta al constructor que reconoce el número.
-     *
-     * @param tarjeta datos en el formato {@code numero;MM/AA;codigo}
-     * @return la tarjeta construida, aún sin validar
-     * @throws IllegalArgumentException si faltan datos o ninguna franquicia reconoce el número
-     */
-    private static TarjetaCredito construirTarjeta(String tarjeta) {
-        String[] datos = tarjeta == null ? new String[0] : tarjeta.split(";");
-        if (datos.length != 3) {
-            throw new IllegalArgumentException("Faltan datos de la tarjeta de crédito");
-        }
-        for (CreadorTarjeta creador : CREADORES) {
-            if (creador.reconoce(datos[0])) {
-                return creador.crearTarjeta(datos[0], datos[1], datos[2]);
-            }
-        }
-        throw new IllegalArgumentException("La tarjeta no corresponde a Visa, MasterCard ni Diners");
-    }
-
-    /** @return el cliente cuya cuenta tiene ese correo, o {@code null} */
-    private Cliente buscarClientePorCorreo(String correo) {
-        if (correo == null) {
-            return null;
-        }
-        for (Cliente posible : clienteMapper.buscarTodosLosClientes()) {
-            if (posible.getUsuario() != null && correo.equalsIgnoreCase(posible.getUsuario().getCorreo())) {
-                return posible;
-            }
-        }
-        return null;
-    }
-
-    /** @return el texto sin espacios alrededor, o {@code null} */
-    private static String recortar(String texto) {
-        return texto == null ? null : texto.trim();
     }
 }

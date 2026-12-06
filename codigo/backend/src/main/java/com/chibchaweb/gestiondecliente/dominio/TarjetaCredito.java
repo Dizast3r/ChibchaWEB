@@ -1,5 +1,6 @@
 package com.chibchaweb.gestiondecliente.dominio;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.YearMonth;
 import java.util.UUID;
 
@@ -25,7 +26,6 @@ public class TarjetaCredito {
     private String numeroTarjeta;
 
     /** Constructor vacío; los datos los asigna un {@link CreadorTarjeta}. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public TarjetaCredito() {
     }
 
@@ -91,7 +91,11 @@ public class TarjetaCredito {
                 && fechaExpiracion != null && fechaExpiracion.matches("^\\d{2}/\\d{2}$");
     }
 
-    /** Devuelve el valor del atributo codigoSeguridad. */
+    /**
+     * Devuelve el código de seguridad. Se excluye del JSON para que nunca salga del servidor cuando se
+     * envía un {@link Cliente} a la interfaz.
+     */
+    @JsonIgnore
     public String getCodigoSeguridad() {
         return codigoSeguridad;
     }

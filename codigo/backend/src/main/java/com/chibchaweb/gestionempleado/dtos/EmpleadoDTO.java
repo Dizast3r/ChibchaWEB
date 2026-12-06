@@ -24,7 +24,6 @@ public class EmpleadoDTO {
     private double salario;
 
     /** Constructor vacío requerido por Jackson. */
-    /** Constructor vacío; los datos se asignan con los métodos set. */
     public EmpleadoDTO() {
     }
 

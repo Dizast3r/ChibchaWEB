@@ -43,7 +43,7 @@ public class GestionClienteServiceImp implements GestionClienteService {
         if (idCliente == null) {
             throw new IllegalArgumentException("Falta el identificador del cliente");
         }
-        return solicitudClienteMapper.buscarSolicitudesPorCliente(idCliente);
+        return solicitudClienteMapper.buscarSolicitudPorCliente(idCliente);
     }
 
     @Override

@@ -19,27 +19,32 @@ public class Usuario {
     /** Rol asignado al usuario. Rango: Referencia a un objeto Rol existente (no nula). */
     private Rol rol;
 
-    /** Codificador BCrypt de Spring Security: genera una sal aleatoria por contraseña y la guarda dentro del propio hash. */
-    private static final BCryptPasswordEncoder CODIFICADOR = new BCryptPasswordEncoder();
 
     /** Constructor vacío; los datos se asignan con los métodos set. */
     public Usuario() {
     }
 
     /**
-     * Encripta la contraseña recibida con BCrypt y guarda el resultado en contraseñaHash.
-     * La contraseña en texto plano nunca se almacena.
+     * Encripta la contraseña con {@link BCryptPasswordEncoder} de Spring Security y guarda el resultado en
+     * contraseñaHash. BCrypt genera una sal aleatoria y la guarda dentro del propio hash, así que la
+     * contraseña en texto plano nunca se almacena ni se puede recuperar.
+     *
+     * @param contraseña contraseña en texto plano escrita por la persona
      */
     public void encriptarContraseña(String contraseña) {
-        this.contraseñaHash = CODIFICADOR.encode(contraseña);
+        this.contraseñaHash = new BCryptPasswordEncoder().encode(contraseña);
     }
 
     /**
-     * Indica si la contraseña recibida corresponde a la guardada en contraseñaHash.
-     * Como BCrypt usa una sal aleatoria, no se puede volver a encriptar y comparar: se usa matches.
+     * Indica si la contraseña recibida corresponde a la guardada en contraseñaHash. Como BCrypt usa una
+     * sal aleatoria, no se vuelve a encriptar para comparar: {@code matches} extrae la sal del hash y
+     * hace la comparación. El hash nunca se descifra.
+     *
+     * @param contraseña contraseña en texto plano escrita al iniciar sesión
+     * @return {@code true} si coincide con el hash guardado
      */
     public boolean verificarContraseña(String contraseña) {
-        return contraseña != null && contraseñaHash != null && CODIFICADOR.matches(contraseña, contraseñaHash);
+        return contraseña != null && contraseñaHash != null && new BCryptPasswordEncoder().matches(contraseña, contraseñaHash);
     }
 
     /**

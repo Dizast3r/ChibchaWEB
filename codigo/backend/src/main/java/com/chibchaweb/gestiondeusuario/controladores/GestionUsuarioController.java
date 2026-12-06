@@ -1,8 +1,9 @@
 package com.chibchaweb.gestiondeusuario.controladores;
 
-import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesDTO;
-import com.chibchaweb.comun.Mensaje;
+import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesRegistroDTO;
 import com.chibchaweb.gestiondeusuario.servicios.GestionUsuarioService;
+import java.util.Map;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,20 +12,12 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Expone por HTTP la creación de cuentas de usuario para el personal.
+ * Expone por HTTP la creación de cuentas de usuario para el personal. Las respuestas llevan el cuerpo
+ * {@code {"mensaje": "..."}}.
  */
 @RestController
 @RequestMapping("/api/gestion-usuarios")
 public class GestionUsuarioController {
-
-    /**
-     * Cuerpo de la petición: las credenciales de la cuenta más el rol elegido en el formulario.
-     *
-     * @param correo     correo de la cuenta
-     * @param contraseña contraseña inicial
-     * @param rol        nombre del rol
-     */
-    record NuevoUsuario(String correo, String contraseña, String rol) { }
 
     private final GestionUsuarioService servicio;
 
@@ -36,12 +29,21 @@ public class GestionUsuarioController {
     /**
      * Crea una cuenta.
      *
-     * @param datos correo, contraseña y rol
-     * @return 201 si se creó; 400 o 409 (vía {@code ManejadorErrores}) si no
+     * @param credencialesCreacion correo, contraseña y nombre del rol de la cuenta (cuerpo JSON)
+     * @return 201 si se creó; 400 si un dato no es válido; 409 si el correo ya existe; 503 si falla la base de datos
      */
     @PostMapping("/usuarios")
-    public ResponseEntity<Mensaje> crearUsuario(@RequestBody NuevoUsuario datos) {
-        servicio.crearUsuario(new CredencialesDTO(datos.correo(), datos.contraseña()), datos.rol());
-        return ResponseEntity.status(HttpStatus.CREATED).body(new Mensaje("Usuario creado"));
+    public ResponseEntity<Map<String, String>> crearUsuario(@RequestBody CredencialesRegistroDTO credencialesCreacion) {
+        try {
+            servicio.crearUsuario(credencialesCreacion);
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("mensaje", "Usuario creado"));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("mensaje", e.getMessage()));
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("mensaje", e.getMessage()));
+        } catch (DataAccessException e) {
+            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                    .body(Map.of("mensaje", "Ocurrió un error en la base de datos, intenta más tarde."));
+        }
     }
 }

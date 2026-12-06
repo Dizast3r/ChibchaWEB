@@ -136,4 +136,8 @@ export function useIntentos(maximo = 3) {
 export const ETIQUETA_PRIORIDAD = { BAJA: 'Baja', MEDIO: 'Media', ALTA: 'Alta' };
 export const ETIQUETA_PLAN = { MENSUAL: 'Mensual', TRIMESTRAL: 'Trimestral', SEMESTRAL: 'Semestral', ANUAL: 'Anual' };
 export const idCorto = (uuid) => `TK-${String(uuid).replace(/-/g, '').slice(0, 5).toUpperCase()}`;
+/** Texto de la tarjeta para mostrar en pantalla: solo los últimos 4 dígitos y la fecha de vencimiento. */
+export const textoTarjeta = (tarjeta) => (tarjeta
+  ? `**** ${String(tarjeta.numeroTarjeta ?? '').slice(-4)} · vence ${tarjeta.fechaExpiracion ?? ''}`
+  : 'Sin tarjeta');
 export const iniciales = (correo = '') => correo.split('@')[0].replace(/[^a-zA-Z]/g, '').slice(0, 2).toUpperCase() || 'CW';

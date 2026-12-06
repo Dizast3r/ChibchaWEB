@@ -86,7 +86,7 @@ export function ReportarProblema() {
             <div className="tarjeta">
               <h2>Soporte Chibcha</h2>
               <p className="nota">Tu reporte llega al servicio técnico como un ticket con prioridad baja; si es necesario, el técnico lo escala.</p>
-              <CajaInfo titulo="Datos de contacto">Se usan los de tu perfil: {cliente.correo} · {cliente.telefono}</CajaInfo>
+              <CajaInfo titulo="Datos de contacto">Se usan los de tu perfil: {cliente.usuario?.correo} · {cliente.telefono}</CajaInfo>
             </div>
           </div>
         </div>

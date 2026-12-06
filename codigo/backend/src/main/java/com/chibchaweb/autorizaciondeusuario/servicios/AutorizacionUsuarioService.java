@@ -1,6 +1,7 @@
 package com.chibchaweb.autorizaciondeusuario.servicios;
 
-import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesDTO;
+import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesInicioDTO;
+import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesRegistroDTO;
 import com.chibchaweb.autorizaciondeusuario.dtos.UsuarioDTO;
 
 /**
@@ -16,7 +17,7 @@ public interface AutorizacionUsuarioService {
      *         contraseña no coincide
      * @throws IllegalArgumentException si falta algún dato o el correo no tiene un formato válido
      */
-    UsuarioDTO iniciarSesion(CredencialesDTO credencialesInicio);
+    UsuarioDTO iniciarSesion(CredencialesInicioDTO credencialesInicio);
 
     /**
      * Crea la cuenta de una persona nueva con el rol Cliente.
@@ -25,5 +26,5 @@ public interface AutorizacionUsuarioService {
      * @return {@code true} si se creó la cuenta, {@code false} si ya había una cuenta con ese correo
      * @throws IllegalArgumentException si el correo no es válido o la contraseña tiene menos de 8 caracteres
      */
-    boolean registrarUsuarioCliente(CredencialesDTO credencialesRegistro);
+    boolean registrarUsuarioCliente(CredencialesRegistroDTO credencialesRegistro);
 }

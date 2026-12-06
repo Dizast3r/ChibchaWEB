@@ -1,7 +1,6 @@
 package com.chibchaweb.gestiondeusuario.servicios;
 
-import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesDTO;
-import com.chibchaweb.autorizaciondeusuario.servicios.ValidadorDatosAutorizacion;
+import com.chibchaweb.autorizaciondeusuario.dtos.CredencialesRegistroDTO;
 import org.springframework.stereotype.Component;
 
 /**
@@ -10,19 +9,18 @@ import org.springframework.stereotype.Component;
 @Component
 public class ValidadorDatosGestionUsuario {
 
-    /** Longitud mínima de la contraseña de una cuenta nueva. */
-    private static final int LONGITUD_MINIMA_CONTRASEÑA = 8;
-
     /**
-     * Comprueba que el correo tenga formato válido y la contraseña al menos 8 caracteres.
+     * Comprueba que el correo tenga formato válido, la contraseña al menos 8 caracteres y que se haya elegido un rol.
      *
      * @param credencialesCreacion datos escritos por el administrador
      * @return {@code true} si los datos son válidos
      */
-    public boolean esDatosCreacionValido(CredencialesDTO credencialesCreacion) {
+    public boolean esDatosCreacionValido(CredencialesRegistroDTO credencialesCreacion) {
         return credencialesCreacion != null
-                && ValidadorDatosAutorizacion.esCorreoValido(credencialesCreacion.getCorreo())
+                && credencialesCreacion.getCorreo() != null
+                && credencialesCreacion.getCorreo().trim().matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
                 && credencialesCreacion.getContraseña() != null
-                && credencialesCreacion.getContraseña().length() >= LONGITUD_MINIMA_CONTRASEÑA;
+                && credencialesCreacion.getContraseña().length() >= 8
+                && credencialesCreacion.getNombreRol() != null && !credencialesCreacion.getNombreRol().isBlank();
     }
 }

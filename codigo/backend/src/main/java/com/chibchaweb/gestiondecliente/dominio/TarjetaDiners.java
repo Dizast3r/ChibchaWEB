@@ -10,7 +10,13 @@ public class TarjetaDiners extends TarjetaCredito {
     /** Verifica que el número comience con un prefijo válido de Diners: 300-305, 36, 38 o 39 (Diners). */
     @Override
     public boolean esPrefijoValido() {
-        return getNumeroTarjeta() != null && CreadorTarjetaDiners.tienePrefijoDiners(getNumeroTarjeta());
+        String numero = getNumeroTarjeta();
+        if (numero == null || numero.length() < 3 || !numero.matches("^\\d+$")) {
+            return false;
+        }
+        int tres = Integer.parseInt(numero.substring(0, 3));
+        String dos = numero.substring(0, 2);
+        return (tres >= 300 && tres <= 305) || dos.equals("36") || dos.equals("38") || dos.equals("39");
     }
 
     /** Verifica que el número tenga la cantidad de dígitos válida para Diners. */

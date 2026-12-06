@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Boton, Campo, CajaInfo, Ventana, ETIQUETA_PLAN } from '../../../comun/componentes.jsx';
+import { Boton, Campo, CajaInfo, Ventana, ETIQUETA_PLAN, textoTarjeta } from '../../../comun/componentes.jsx';
 import { Encabezado } from '../../../comun/estructura.jsx';
 import { mensajeError } from '../../../comun/http.js';
 import { Modulo, useClientes } from '../Modulo.jsx';
@@ -37,7 +37,7 @@ export function ConsultarClientes() {
             clientes.map((c) => (
               <div key={c.idCliente} className={`registro${marcado === c.idCliente ? ' activo' : ''}`}
                 onClick={() => setMarcado(c.idCliente)} onDoubleClick={() => ver(c)}>
-                <div><b>{c.nombres} {c.apellidos}</b><small>C.C. {c.cedula} · {c.correo}</small></div>
+                <div><b>{c.nombres} {c.apellidos}</b><small>C.C. {c.cedula} · {c.usuario?.correo}</small></div>
               </div>
             ))}
           <div className="pie-lista">Doble clic en un registro para consultar</div>
@@ -50,13 +50,13 @@ export function ConsultarClientes() {
             <div className="campos">
               <Campo etiqueta="Nombres"><input className="entrada" readOnly value={visto.nombres} /></Campo>
               <Campo etiqueta="Apellidos"><input className="entrada" readOnly value={visto.apellidos} /></Campo>
-              <Campo etiqueta="Correo electrónico"><input className="entrada" readOnly value={visto.correo} /></Campo>
+              <Campo etiqueta="Correo electrónico"><input className="entrada" readOnly value={visto.usuario?.correo ?? ''} /></Campo>
               <Campo etiqueta="Cédula"><input className="entrada" readOnly value={visto.cedula} /></Campo>
               <Campo etiqueta="Teléfono"><input className="entrada" readOnly value={visto.telefono} /></Campo>
               <Campo etiqueta="URL del sitio web"><input className="entrada" readOnly value={visto.urlSitioWeb} /></Campo>
               <Campo etiqueta="Dirección" ancho><input className="entrada" readOnly value={visto.direccion} /></Campo>
               <Campo etiqueta="Tarjeta de crédito" ancho>
-                <input className="entrada" readOnly value={visto.tarjeta ? `${visto.tarjeta.franquicia} ${visto.tarjeta.numeroTarjeta} · vence ${visto.tarjeta.fechaExpiracion}` : 'Sin tarjeta'} />
+                <input className="entrada" readOnly value={textoTarjeta(visto.tarjeta)} />
               </Campo>
             </div>
             <div className="etiqueta-seccion" style={{ marginTop: 18 }}>Solicitudes de hosting</div>

@@ -4,7 +4,7 @@ import com.chibchaweb.gestiondecliente.dominio.Cliente;
 import com.chibchaweb.gestiondecliente.dominio.PlanDePago;
 import com.chibchaweb.portalcliente.dominio.PaqueteHosting;
 import com.chibchaweb.portalcliente.dominio.SolicitudCliente;
-import com.chibchaweb.serviciotecnico.dtos.TicketDTO;
+import com.chibchaweb.serviciotecnico.dominio.Ticket;
 import java.util.UUID;
 import java.util.Vector;
 
@@ -48,7 +48,7 @@ public interface PortalClienteService {
      * @param idCliente identificador del cliente
      * @return los tickets que ha reportado, del más reciente al más antiguo
      */
-    Vector<TicketDTO> consultarTicketsCliente(UUID idCliente);
+    Vector<Ticket> buscarTicketsCliente(UUID idCliente);
 
     /**
      * @param idUsuario identificador del usuario

@@ -2,8 +2,6 @@ package com.chibchaweb.autorizaciondeusuario.mapeo;
 
 import com.chibchaweb.autorizaciondeusuario.dominio.Rol;
 import com.chibchaweb.autorizaciondeusuario.dominio.Usuario;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -19,14 +17,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class UsuarioMapper {
 
-    private static final String SELECCION = "SELECT u.id_usuario, u.correo, u.contrasena_hash, r.id_rol, r.nombre AS nombre_rol "
-            + "FROM usuario u JOIN rol r ON r.id_rol = u.id_rol ";
-
     private final JdbcTemplate jdbc;
 
-    /**
-     * @param jdbc plantilla JDBC configurada por Spring Boot con la conexión a PostgreSQL
-     */
     /** @param jdbc plantilla JDBC configurada por Spring Boot */
     public UsuarioMapper(JdbcTemplate jdbc) {
         this.jdbc = jdbc;
@@ -51,7 +43,18 @@ public class UsuarioMapper {
      * @return el usuario con su rol (sin permisos), o {@code null} si no existe
      */
     public Usuario buscarPorCorreo(String correo) {
-        List<Usuario> encontrados = jdbc.query(SELECCION + "WHERE u.correo = ?", (rs, i) -> convertirFila(rs), correo);
+        List<Usuario> encontrados = jdbc.query("SELECT u.id_usuario, u.correo, u.contrasena_hash, r.id_rol, r.nombre AS nombre_rol "
+                + "FROM usuario u JOIN rol r ON r.id_rol = u.id_rol WHERE u.correo = ?", (rs, i) -> {
+                    Rol rol = new Rol();
+                    rol.setIdRol(rs.getObject("id_rol", UUID.class));
+                    rol.setNombre(rs.getString("nombre_rol"));
+                    Usuario usuario = new Usuario();
+                    usuario.setIdUsuario(rs.getObject("id_usuario", UUID.class));
+                    usuario.setCorreo(rs.getString("correo"));
+                    usuario.setContraseñaHash(rs.getString("contrasena_hash"));
+                    usuario.setRol(rol);
+                    return usuario;
+                }, correo);
         return encontrados.isEmpty() ? null : encontrados.get(0);
     }
 
@@ -78,18 +81,5 @@ public class UsuarioMapper {
      */
     public boolean eliminarUsuario(UUID idUsuario) {
         return jdbc.update("DELETE FROM usuario WHERE id_usuario = ?", idUsuario) > 0;
-    }
-
-    /** Construye un {@link Usuario} a partir de la fila actual del resultado de {@link #SELECCION}. */
-    private Usuario convertirFila(ResultSet rs) throws SQLException {
-        Rol rol = new Rol();
-        rol.setIdRol(rs.getObject("id_rol", UUID.class));
-        rol.setNombre(rs.getString("nombre_rol"));
-        Usuario usuario = new Usuario();
-        usuario.setIdUsuario(rs.getObject("id_usuario", UUID.class));
-        usuario.setCorreo(rs.getString("correo"));
-        usuario.setContraseñaHash(rs.getString("contrasena_hash"));
-        usuario.setRol(rol);
-        return usuario;
     }
 }

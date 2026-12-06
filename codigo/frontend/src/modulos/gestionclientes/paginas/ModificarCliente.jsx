@@ -77,14 +77,14 @@ export function ModificarCliente() {
           <Boton icono={<Search size={14} />} onClick={buscar} disabled={!clientes}>Buscar cliente</Boton>
         </div>
         {cliente && <div style={{ display: 'flex', gap: 8, alignItems: 'center', color: 'var(--verde)', fontSize: 12.5, marginTop: 12 }}>
-          <CircleCheck size={15} /> Cliente encontrado: {cliente.correo}</div>}
+          <CircleCheck size={15} /> Cliente encontrado: {cliente.usuario?.correo}</div>}
       </div>
       {cliente && (
         <div className="tarjeta">
           <h2>Datos del cliente</h2>
           <p className="nota">Solo se pueden modificar los datos autorizados.</p>
           <div className="campos">
-            <Campo etiqueta="Correo electrónico"><input className="entrada" readOnly value={cliente.correo} /></Campo>
+            <Campo etiqueta="Correo electrónico"><input className="entrada" readOnly value={cliente.usuario?.correo ?? ''} /></Campo>
             <Campo etiqueta="Cliente"><input className="entrada" readOnly value={`${cliente.nombres} ${cliente.apellidos}`} /></Campo>
             <Campo etiqueta="Cédula"><input className="entrada" readOnly value={cliente.cedula} /></Campo>
             <Campo etiqueta="Teléfono" error={errores.telefono}>
