@@ -1350,9 +1350,7 @@
 				</packagedElement>
 			</packagedElement>
 			<packagedElement xmi:type="uml:Package" xmi:id="EAPK_9F09BA34_2632_4767_AE48_F273A08FD2AF" name="ModeloDeDominioSinMapper" visibility="public">
-				<packagedElement xmi:type="uml:Package" xmi:id="EAPK_C5EE4065_5872_454b_A062_DFEA4B4543C8" name="AutorizacionDeUsuario" visibility="public">
-					<ownedComment xmi:type="uml:Comment" xmi:id="EAID_EF0155C8_56A4_4e18_936E_3595BCAF21D6" body="Hacer patron strategy, si nos faltan :3, probablemente toque hacer una sesion abstracta, luego los diferentes tipos de sesion, o algo asi, o hacer una fabrica abstracta de validadores (esta me gusta mas)"/>
-				</packagedElement>
+				<packagedElement xmi:type="uml:Package" xmi:id="EAPK_C5EE4065_5872_454b_A062_DFEA4B4543C8" name="AutorizacionDeUsuario" visibility="public"/>
 				<packagedElement xmi:type="uml:Package" xmi:id="EAPK_FE9A3094_863A_4ad9_A1F8_8F726A6B8CAF" name="GestionDeCliente" visibility="public"/>
 				<packagedElement xmi:type="uml:Package" xmi:id="EAPK_56615CAA_9B96_4507_AFFA_98CA072BABE7" name="GestionDeUsuario" visibility="public"/>
 				<packagedElement xmi:type="uml:Package" xmi:id="EAPK_24C88FB8_ADC5_4d40_9235_525A493D2F47" name="GestionEmpleado" visibility="public"/>
@@ -8280,16 +8278,6 @@
 				<times created="2026-10-29 00:07:57" modified="2026-12-03 11:56:38" lastloaddate="2026-12-03 11:56:38" lastsavedate="2026-12-03 11:56:38"/>
 				<flags iscontrolled="FALSE" isprotected="FALSE" batchsave="0" batchload="0" usedtd="FALSE" logxml="FALSE"/>
 			</element>
-			<element xmi:idref="EAID_EF0155C8_56A4_4e18_936E_3595BCAF21D6" xmi:type="uml:Note" scope="public">
-				<model package="EAPK_C5EE4065_5872_454b_A062_DFEA4B4543C8" tpos="0" ea_localid="1132" ea_eleType="element"/>
-				<properties documentation="Hacer patron strategy, si nos faltan :3, probablemente toque hacer una sesion abstracta, luego los diferentes tipos de sesion, o algo asi, o hacer una fabrica abstracta de validadores (esta me gusta mas)" isSpecification="false" sType="Note" nType="0" scope="public"/>
-				<project author="User" version="1.0" phase="1.0" created="2026-10-29 00:08:36" modified="2026-12-03 11:56:38" complexity="1" status="Proposed"/>
-				<code gentype="&lt;none&gt;"/>
-				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;"/>
-				<tags/>
-				<xrefs/>
-				<extendedProperties tagged="0" package_name="AutorizacionDeUsuario"/>
-			</element>
 			<element xmi:idref="EAPK_FE9A3094_863A_4ad9_A1F8_8F726A6B8CAF" xmi:type="uml:Package" name="GestionDeCliente" scope="public">
 				<model package2="EAID_FE9A3094_863A_4ad9_A1F8_8F726A6B8CAF" package="EAPK_9F09BA34_2632_4767_AE48_F273A08FD2AF" tpos="0" ea_localid="115" ea_eleType="package"/>
 				<properties isSpecification="false" sType="Package" nType="0" scope="public"/>
@@ -12320,9 +12308,9 @@
 			<diagram xmi:id="EAID_2D626D4B_D3A5_49c8_965E_EE252A391EDF">
 				<model package="EAPK_B2B345BB_5ABB_4d8b_B3B0_0FA1D4D1FC21" localID="90" owner="EAPK_B2B345BB_5ABB_4d8b_B3B0_0FA1D4D1FC21"/>
 				<properties name="PortalCliente" type="Logical"/>
-				<project author="User" version="1.0" created="2026-10-28 00:30:18" modified="2026-12-05 22:04:30"/>
+				<project author="User" version="1.0" created="2026-10-28 00:30:18" modified="2026-12-05 23:25:15"/>
 				<style1 value="ShowPrivate=1;ShowProtected=1;ShowPublic=1;HideRelationships=0;Locked=0;Border=1;HighlightForeign=1;PackageContents=1;SequenceNotes=0;ScalePrintImage=0;PPgs.cx=0;PPgs.cy=0;DocSize.cx=850;DocSize.cy=1098;ShowDetails=0;Orientation=P;Zoom=100;ShowTags=0;OpParams=2;VisibleAttributeDetail=0;ShowOpRetType=1;ShowIcons=1;CollabNums=0;HideProps=0;ShowReqs=0;ShowCons=0;PaperSize=1;HideParents=0;UseAlias=0;HideAtts=0;HideOps=0;HideStereo=0;HideElemStereo=0;ShowTests=0;ShowMaint=0;ConnectorNotation=UML 2.1;ExplicitNavigability=0;ShowShape=1;AllDockable=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;ShowNotes=0;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;"/>
-				<style2 value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;SaveTag=A8E0BC94;"/>
+				<style2 value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;SaveTag=1C371251;"/>
 				<swimlanes value="locked=false;orientation=0;width=0;inbar=false;names=false;color=-1;bold=false;fcol=0;tcol=-1;ofCol=-1;ufCol=-1;hl=1;ufh=0;hh=0;cls=0;bw=0;hli=0;SwimlaneFont=lfh:-10,lfw:0,lfi:0,lfu:0,lfs:0,lfface:Calibri,lfe:0,lfo:0,lfchar:1,lfop:0,lfcp:0,lfq:0,lfpf=0,lfWidth=0;"/>
 				<matrixitems value="locked=false;matrixactive=false;swimlanesactive=true;kanbanactive=false;width=1;clrLine=0;"/>
 				<extendedProperties/>
@@ -12331,8 +12319,8 @@
 					<element geometry="Left=1699;Top=35;Right=2025;Bottom=125;" subject="EAID_A82F81C9_4D99_4e83_B0E3_BA5695FF189A" seqno="2" style="DUID=655371D9;"/>
 					<element geometry="Left=733;Top=1754;Right=978;Bottom=1824;" subject="EAID_921E7CF5_6065_4ddb_9C9B_1824F46B5B79" seqno="3" style="DUID=FB6A0226;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
 					<element geometry="Left=1119;Top=478;Right=1540;Bottom=541;" subject="EAID_0BD157D8_4343_47f7_984F_48EA3EE14993" seqno="4" style="DUID=F426FB14;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
-					<element geometry="Left=1140;Top=157;Right=1780;Bottom=258;" subject="EAID_756DF8E6_0DAF_4081_8392_A949D7C6A31A" seqno="5" style="DUID=8B2CAF9C;"/>
-					<element geometry="Left=874;Top=35;Right=1378;Bottom=147;" subject="EAID_0FBB8518_6759_4e8a_9BB9_AD6E4CDFA607" seqno="6" style="DUID=75A739A0;"/>
+					<element geometry="Left=1140;Top=164;Right=1780;Bottom=279;" subject="EAID_756DF8E6_0DAF_4081_8392_A949D7C6A31A" seqno="5" style="DUID=8B2CAF9C;"/>
+					<element geometry="Left=874;Top=32;Right=1535;Bottom=157;" subject="EAID_0FBB8518_6759_4e8a_9BB9_AD6E4CDFA607" seqno="6" style="DUID=75A739A0;"/>
 					<element geometry="Left=1633;Top=1671;Right=1925;Bottom=1741;" subject="EAID_4EDB3762_CE71_4924_9DAB_84023C0F3311" seqno="7" style="DUID=7D804BA0;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
 					<element geometry="Left=89;Top=391;Right=211;Bottom=554;" subject="EAID_7A388D6B_C29E_4e1a_B18E_3DB7FB8E3713" seqno="8" style="DUID=B4939859;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
 					<element geometry="Left=89;Top=749;Right=306;Bottom=885;" subject="EAID_E440A88B_9EDA_4cba_96E8_9B2FE9136645" seqno="9" style="DUID=F2F07F20;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
@@ -12354,7 +12342,7 @@
 					<element geometry="Left=839;Top=553;Right=997;Bottom=677;" subject="EAID_5FE646C1_CE90_4c7a_86DA_1A726751FD02" seqno="25" style="DUID=9C29FCDC;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
 					<element geometry="Left=370;Top=1592;Right=600;Bottom=1680;" subject="EAID_9F1C5F7D_DA9A_46b9_9445_53F74CDCC7F6" seqno="26" style="DUID=7D134970;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
 					<element geometry="Left=373;Top=749;Right=487;Bottom=925;" subject="EAID_779B74F7_7C7C_4ef9_8966_C5F80AD91005" seqno="27" style="DUID=F3D15028;NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;"/>
-					<element geometry="Left=35;Top=1585;Right=295;Bottom=1686;" subject="EAID_5CD402D3_87B4_40b0_846D_F6C5202AC052" seqno="28" style="DUID=9438C3A2;"/>
+					<element geometry="Left=35;Top=1585;Right=295;Bottom=1699;" subject="EAID_5CD402D3_87B4_40b0_846D_F6C5202AC052" seqno="28" style="DUID=9438C3A2;"/>
 					<element geometry="Left=27;Top=1492;Right=3168;Bottom=1876;" subject="EAID_A56F6B5F_6C1B_4b2a_8050_6B6B083E04C6" seqno="29" style="DUID=D019B2B0;"/>
 					<element geometry="Left=52;Top=307;Right=2905;Bottom=1454;" subject="EAID_DC81B584_7547_49bd_97B4_4B245B3275A8" seqno="30" style="DUID=4135AF30;"/>
 					<element geometry="Left=55;Top=16;Right=2959;Bottom=279;" subject="EAID_29B1DDD5_9B1E_41be_A5AC_995C08725E84" seqno="31" style="DUID=D4B50110;"/>
@@ -12445,17 +12433,16 @@
 			<diagram xmi:id="EAID_34434B1E_5DA2_4b03_B1CB_147259F4D8D9">
 				<model package="EAPK_C5EE4065_5872_454b_A062_DFEA4B4543C8" localID="92" owner="EAPK_C5EE4065_5872_454b_A062_DFEA4B4543C8"/>
 				<properties name="AutorizacionDeUsuario" type="Logical"/>
-				<project author="ejuli" version="1.0" created="2026-10-29 00:08:35" modified="2026-12-02 12:38:46"/>
+				<project author="ejuli" version="1.0" created="2026-10-29 00:08:35" modified="2026-12-05 23:45:03"/>
 				<style1 value="ShowPrivate=1;ShowProtected=1;ShowPublic=1;HideRelationships=0;Locked=0;Border=1;HighlightForeign=1;PackageContents=1;SequenceNotes=0;ScalePrintImage=0;PPgs.cx=0;PPgs.cy=0;DocSize.cx=850;DocSize.cy=1098;ShowDetails=0;Orientation=P;Zoom=100;ShowTags=0;OpParams=1;VisibleAttributeDetail=0;ShowOpRetType=1;ShowIcons=1;CollabNums=0;HideProps=0;ShowReqs=0;ShowCons=0;PaperSize=1;HideParents=0;UseAlias=0;HideAtts=0;HideOps=0;HideStereo=0;HideElemStereo=0;ShowTests=0;ShowMaint=0;ConnectorNotation=UML 2.1;ExplicitNavigability=0;ShowShape=1;AllDockable=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;ShowNotes=0;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;"/>
-				<style2 value="SaveTag=C199479B;ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;SPL=S_2B636D=1B088E,FFBA9C,30C10F,0CF905:;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;"/>
+				<style2 value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;SPL=S_2B636D=1B088E,FFBA9C,30C10F,0CF905:;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;SaveTag=2A7CB9F8;"/>
 				<swimlanes value="locked=false;orientation=0;width=0;inbar=false;names=false;color=-1;bold=false;fcol=0;tcol=-1;ofCol=-1;ufCol=-1;hl=1;ufh=0;hh=0;cls=0;bw=0;hli=0;SwimlaneFont=lfh:-10,lfw:0,lfi:0,lfu:0,lfs:0,lfface:Calibri,lfe:0,lfo:0,lfchar:1,lfop:0,lfcp:0,lfq:0,lfpf=0,lfWidth=0;"/>
 				<matrixitems value="locked=false;matrixactive=false;swimlanesactive=true;kanbanactive=false;width=1;clrLine=0;"/>
 				<extendedProperties/>
 				<elements>
-					<element geometry="Left=466;Top=726;Right=581;Bottom=865;" subject="EAID_EF0155C8_56A4_4e18_936E_3595BCAF21D6" seqno="1" style="DUID=95071AB2;ImageID=0;"/>
-					<element geometry="Left=1100;Top=544;Right=1243;Bottom=697;" subject="EAID_E440A88B_9EDA_4cba_96E8_9B2FE9136645" seqno="2" style="DUID=EF121D7F;NSL=0;"/>
-					<element geometry="Left=833;Top=380;Right=1043;Bottom=525;" subject="EAID_2B636DA6_6E6F_4397_81BE_D877E3CA5E01" seqno="3" style="DUID=F457F135;NSL=0;OpPro=0;OpPri=0;OpPub=0;OpPkg=0;AttCustom=0;OpCustom=0;RzO=1;"/>
-					<element geometry="Left=619;Top=380;Right=761;Bottom=468;" subject="EAID_D84F9C37_FBCD_4b4f_8E09_F74F4682B34F" seqno="4" style="DUID=1F130BEA;NSL=0;"/>
+					<element geometry="Left=1100;Top=544;Right=1268;Bottom=697;" subject="EAID_E440A88B_9EDA_4cba_96E8_9B2FE9136645" seqno="1" style="DUID=EF121D7F;NSL=0;"/>
+					<element geometry="Left=833;Top=380;Right=1043;Bottom=525;" subject="EAID_2B636DA6_6E6F_4397_81BE_D877E3CA5E01" seqno="2" style="DUID=F457F135;NSL=0;OpPro=0;OpPri=0;OpPub=0;OpPkg=0;AttCustom=0;OpCustom=0;RzO=1;"/>
+					<element geometry="Left=619;Top=380;Right=761;Bottom=468;" subject="EAID_D84F9C37_FBCD_4b4f_8E09_F74F4682B34F" seqno="3" style="DUID=1F130BEA;NSL=0;"/>
 					<element geometry="SX=0;SY=0;EX=0;EY=0;EDGE=4;$LLB=;LLT=;LMT=;LMB=;LRT=CX=40:CY=14:OX=0:OY=0:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=0:DIR=0:ROT=0;LRB=CX=17:CY=14:OX=0:OY=0:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=0:DIR=0:ROT=0;IRHS=;ILHS=;Path=;" subject="EAID_BB934A2D_189F_4685_9AB2_167B1B2149DD" style="Mode=3;EOID=1F130BEA;SOID=F457F135;Color=-1;LWidth=0;Hidden=0;"/>
 					<element geometry="SX=0;SY=0;EX=0;EY=0;EDGE=4;$LLB=;LLT=;LMT=;LMB=;LRT=CX=14:CY=14:OX=0:OY=0:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=0:DIR=0:ROT=0;LRB=CX=6:CY=14:OX=0:OY=0:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=0:DIR=0:ROT=0;IRHS=;ILHS=;Path=;" subject="EAID_A63BCF8B_B9F2_4dd0_9E26_EC192D188C69" style="Mode=3;EOID=F457F135;SOID=EF121D7F;Color=-1;LWidth=0;Hidden=0;"/>
 				</elements>
@@ -12501,14 +12488,16 @@
 			<diagram xmi:id="EAID_EA89E7A3_4E20_4220_9977_A25E684276D3">
 				<model package="EAPK_24C88FB8_ADC5_4d40_9235_525A493D2F47" localID="95" owner="EAPK_24C88FB8_ADC5_4d40_9235_525A493D2F47"/>
 				<properties name="GestionEmpleado" type="Logical"/>
-				<project author="ejuli" version="1.0" created="2026-10-29 00:11:56" modified="2026-12-02 12:40:16"/>
+				<project author="ejuli" version="1.0" created="2026-10-29 00:11:56" modified="2026-12-05 23:43:31"/>
 				<style1 value="ShowPrivate=1;ShowProtected=1;ShowPublic=1;HideRelationships=0;Locked=0;Border=1;HighlightForeign=1;PackageContents=1;SequenceNotes=0;ScalePrintImage=0;PPgs.cx=0;PPgs.cy=0;DocSize.cx=850;DocSize.cy=1098;ShowDetails=0;Orientation=P;Zoom=100;ShowTags=0;OpParams=1;VisibleAttributeDetail=0;ShowOpRetType=1;ShowIcons=1;CollabNums=0;HideProps=0;ShowReqs=0;ShowCons=0;PaperSize=1;HideParents=0;UseAlias=0;HideAtts=0;HideOps=0;HideStereo=0;HideElemStereo=0;ShowTests=0;ShowMaint=0;ConnectorNotation=UML 2.1;ExplicitNavigability=0;ShowShape=1;AllDockable=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;ShowNotes=0;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;"/>
-				<style2 value="SaveTag=C741CAA0;ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;"/>
+				<style2 value="ExcludeRTF=0;DocAll=0;HideQuals=0;AttPkg=1;ShowTests=0;ShowMaint=0;SuppressFOC=1;MatrixActive=0;SwimlanesActive=1;KanbanActive=0;MatrixLineWidth=1;MatrixLineClr=0;MatrixLocked=0;TConnectorNotation=UML 2.1;TExplicitNavigability=0;AdvancedElementProps=1;AdvancedFeatureProps=1;AdvancedConnectorProps=1;m_bElementClassifier=1;SPT=1;MDGDgm=;STBLDgm=;ShowNotes=0;VisibleAttributeDetail=0;ShowOpRetType=1;SuppressBrackets=0;SuppConnectorLabels=0;PrintPageHeadFoot=0;ShowAsList=0;SuppressedCompartments=;Theme=:119;SaveTag=BB446CB9;"/>
 				<swimlanes value="locked=false;orientation=0;width=0;inbar=false;names=false;color=-1;bold=false;fcol=0;tcol=-1;ofCol=-1;ufCol=-1;hl=1;ufh=0;hh=0;cls=0;bw=0;hli=0;SwimlaneFont=lfh:-10,lfw:0,lfi:0,lfu:0,lfs:0,lfface:Calibri,lfe:0,lfo:0,lfchar:1,lfop:0,lfcp:0,lfq:0,lfpf=0,lfWidth=0;"/>
 				<matrixitems value="locked=false;matrixactive=false;swimlanesactive=true;kanbanactive=false;width=1;clrLine=0;"/>
 				<extendedProperties/>
 				<elements>
-					<element geometry="Left=682;Top=91;Right=825;Bottom=215;" subject="EAID_A0836273_9D24_4407_B191_A423BCAC3694" seqno="1" style="DUID=A63891FF;NSL=0;"/>
+					<element geometry="Left=1004;Top=97;Right=1221;Bottom=233;" subject="EAID_E440A88B_9EDA_4cba_96E8_9B2FE9136645" seqno="1" style="NSL=0;BCol=-1;BFol=-1;LCol=-1;LWth=-1;fontsz=0;bold=0;black=0;italic=0;ul=0;charset=0;pitch=0;DUID=ED99DB6F;"/>
+					<element geometry="Left=682;Top=91;Right=825;Bottom=215;" subject="EAID_A0836273_9D24_4407_B191_A423BCAC3694" seqno="2" style="DUID=A63891FF;NSL=0;"/>
+					<element geometry="SX=0;SY=0;EX=0;EY=0;EDGE=2;$LLB=;LLT=;LMT=;LMB=;LRT=CX=33:CY=14:OX=-23:OY=10:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=1:DIR=0:ROT=0;LRB=CX=6:CY=14:OX=-4:OY=9:HDN=0:BLD=0:ITA=0:UND=0:CLR=-1:ALN=1:DIR=0:ROT=0;IRHS=;ILHS=;Path=;" subject="EAID_D727F340_4A95_470d_8CF6_D2C90B2CDEF1" style="Mode=3;EOID=ED99DB6F;SOID=A63891FF;Color=-1;LWidth=0;Hidden=0;"/>
 				</elements>
 			</diagram>
 			<diagram xmi:id="EAID_A1088AD0_5CA8_45cf_82F4_26536CF34A43">
