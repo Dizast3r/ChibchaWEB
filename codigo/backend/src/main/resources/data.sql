@@ -32,6 +32,8 @@ INSERT INTO paquete_hosting (id_paquete_hosting, nombre, descripcion, precio) VA
     ('30000000-0000-0000-0000-000000000003', 'Chibcha Platino', 'Paquete de hosting Chibcha Platino. Características por definir.', NULL)
 ON CONFLICT DO NOTHING^;
 
+-- admin@chibchaweb.co es la cuenta de gestión de usuarios que el Administrador de Aplicación deja creada:
+-- se inserta cada vez que arranca el backend si aún no existe, y desde ella se crean las demás cuentas.
 INSERT INTO usuario (id_usuario, id_rol, correo, contrasena_hash) VALUES
     ('40000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000005', 'admin@chibchaweb.co',
      '$2a$10$mFAsz8GaBQM/BC/.jiHrhuk3NF/W73S42OD3.yg1B7awA2cfOtH.e'),

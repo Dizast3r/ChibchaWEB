@@ -1,0 +1,16 @@
+CHIBCHA WEB - CREDENCIALES DEL ADMINISTRADOR DE USUARIOS
+=========================================================
+
+Cuenta de gestión de usuarios que el Administrador de Aplicación deja creada.
+El backend la crea automáticamente cada vez que arranca, si todavía no existe.
+Desde esta cuenta se crean las cuentas de los demás roles (módulo Gestión de Usuarios).
+
+Usuario (correo):  admin@chibchaweb.co
+Contraseña:        Chibcha2026*
+Rol:               Administrador
+Módulo:            Gestión de Usuarios
+
+Dónde se crea en el código:
+  backend/src/main/resources/data.sql  (INSERT INTO usuario ... id 40000000-0000-0000-0000-000000000001)
+  Se ejecuta al iniciar Spring Boot por spring.sql.init.mode=always (application.properties).
+  En la base solo se guarda el hash BCrypt de la contraseña, nunca la contraseña en texto plano.
