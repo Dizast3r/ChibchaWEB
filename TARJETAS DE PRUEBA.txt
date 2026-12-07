@@ -1,0 +1,32 @@
+CHIBCHA WEB - TARJETAS DE CRÉDITO DE PRUEBA
+============================================
+
+Son números de prueba públicos (no son tarjetas reales). Todos pasan las
+validaciones del sistema: prefijo de la franquicia, cantidad de dígitos y
+algoritmo de Luhn. Se probaron con las clases del código (CreadorTarjeta* y
+TarjetaCredito.esTarjetaValida()).
+
+Para todas:
+  Fecha de expiración: cualquier fecha futura en formato MM/AA (ej. 12/29)
+  CVV:                 3 dígitos (ej. 123)
+  Los espacios en el número son opcionales.
+
+VISA  (empieza por 4; 13, 16 o 19 dígitos)
+  4111 1111 1111 1111
+  4012 8888 8888 1881
+  4222 2222 2222 2          (13 dígitos)
+
+MASTERCARD  (empieza por 51-55 o 2221-2720; 16 dígitos)
+  5555 5555 5555 4444
+  5105 1051 0510 5100
+  2223 0031 2200 3222       (serie 2)
+
+DINERS  (empieza por 300-305, 36, 38 o 39; 14 o 16 dígitos)
+  3056 9309 0259 04
+  3852 0000 0232 37
+  3622 7206 2716 67
+
+PARA PROBAR ERRORES
+  4111 1111 1111 1112       Visa con el último dígito cambiado: falla Luhn ("La tarjeta de crédito no es válida")
+  6011 1111 1111 1117       Discover: no es Visa, MasterCard ni Diners ("La tarjeta no corresponde a Visa, MasterCard ni Diners")
+  4111 1111 1111 1111 con fecha 01/20   Tarjeta vencida

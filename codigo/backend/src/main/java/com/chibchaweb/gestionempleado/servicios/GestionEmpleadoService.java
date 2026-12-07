@@ -21,8 +21,10 @@ public interface GestionEmpleadoService {
      * @param fechaDeIngreso fecha de ingreso en formato dd/MM/aaaa, que no puede ser futura
      * @param puesto         cargo
      * @param salario        salario mayor que cero
+     * @param nombres        nombres del empleado
+     * @param apellidos      apellidos del empleado
      * @return el empleado guardado, con su identificador
      * @throws IllegalArgumentException si algún dato no es válido
      */
-    Empleado crearEmpleado(int edad, String fechaDeIngreso, String puesto, double salario);
+    Empleado crearEmpleado(int edad, String fechaDeIngreso, String puesto, double salario, String nombres, String apellidos);
 }

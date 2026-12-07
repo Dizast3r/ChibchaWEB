@@ -31,12 +31,14 @@ public class GestionEmpleadoServiceImp implements GestionEmpleadoService {
     }
 
     @Override
-    public Empleado crearEmpleado(int edad, String fechaDeIngreso, String puesto, double salario) {
+    public Empleado crearEmpleado(int edad, String fechaDeIngreso, String puesto, double salario, String nombres, String apellidos) {
         Empleado empleado = new Empleado();
         empleado.setEdad(edad);
         empleado.setFechaDeIngreso(fechaDeIngreso == null ? null : fechaDeIngreso.trim());
         empleado.setPuesto(puesto == null ? null : puesto.trim());
         empleado.setSalario(salario);
+        empleado.setNombres(nombres == null ? null : nombres.trim());
+        empleado.setApellidos(apellidos == null ? null : apellidos.trim());
         if (!validador.esDatosRegistroValido(empleado)) {
             throw new IllegalArgumentException("Los datos del empleado no son válidos");
         }

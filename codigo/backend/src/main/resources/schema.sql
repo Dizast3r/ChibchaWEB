@@ -36,6 +36,8 @@ CREATE TABLE IF NOT EXISTS usuario (
 CREATE TABLE IF NOT EXISTS empleado (
     id_empleado       uuid PRIMARY KEY,
     id_usuario        uuid UNIQUE REFERENCES usuario (id_usuario),
+    nombres           character varying(80) NOT NULL DEFAULT '',
+    apellidos         character varying(80) NOT NULL DEFAULT '',
     edad              integer NOT NULL CHECK (edad > 0),
     fecha_de_ingreso  date NOT NULL,
     puesto            character varying(80) NOT NULL,
@@ -61,6 +63,8 @@ CREATE TABLE IF NOT EXISTS cliente (
 -- Bases creadas antes de que el cliente tuviera nombres y apellidos
 ALTER TABLE cliente ADD COLUMN IF NOT EXISTS nombres character varying(80) NOT NULL DEFAULT ''^;
 ALTER TABLE cliente ADD COLUMN IF NOT EXISTS apellidos character varying(80) NOT NULL DEFAULT ''^;
+ALTER TABLE empleado ADD COLUMN IF NOT EXISTS nombres character varying(80) NOT NULL DEFAULT ''^;
+ALTER TABLE empleado ADD COLUMN IF NOT EXISTS apellidos character varying(80) NOT NULL DEFAULT ''^;
 
 CREATE TABLE IF NOT EXISTS paquete_hosting (
     id_paquete_hosting  uuid PRIMARY KEY,

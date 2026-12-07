@@ -40,11 +40,13 @@ public class EmpleadoMapper {
 
     /** @return todos los empleados, del ingreso más reciente al más antiguo */
     public Vector<Empleado> buscarTodosLosEmpleados() {
-        return new Vector<>(jdbc.query("SELECT e.id_empleado, e.edad, e.fecha_de_ingreso, e.puesto, e.salario, u.id_usuario, u.correo "
+        return new Vector<>(jdbc.query("SELECT e.id_empleado, e.nombres, e.apellidos, e.edad, e.fecha_de_ingreso, e.puesto, e.salario, u.id_usuario, u.correo "
                 + "FROM empleado e LEFT JOIN usuario u ON u.id_usuario = e.id_usuario ORDER BY e.fecha_de_ingreso DESC, e.puesto",
                 (rs, i) -> {
                     Empleado empleado = new Empleado();
                     empleado.setIdEmpleado(rs.getObject("id_empleado", UUID.class));
+                    empleado.setNombres(rs.getString("nombres"));
+                    empleado.setApellidos(rs.getString("apellidos"));
                     empleado.setEdad(rs.getInt("edad"));
                     Date ingreso = rs.getDate("fecha_de_ingreso");
                     empleado.setFechaDeIngreso(ingreso == null ? null : ingreso.toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
@@ -71,9 +73,9 @@ public class EmpleadoMapper {
         if (empleado.getIdEmpleado() == null) {
             empleado.setIdEmpleado(UUID.randomUUID());
         }
-        jdbc.update("INSERT INTO empleado (id_empleado, id_usuario, edad, fecha_de_ingreso, puesto, salario) VALUES (?, ?, ?, ?, ?, ?)",
+        jdbc.update("INSERT INTO empleado (id_empleado, id_usuario, nombres, apellidos, edad, fecha_de_ingreso, puesto, salario) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                 empleado.getIdEmpleado(), empleado.getUsuario() == null ? null : empleado.getUsuario().getIdUsuario(),
-                empleado.getEdad(), Date.valueOf(LocalDate.parse(empleado.getFechaDeIngreso(), DateTimeFormatter.ofPattern("dd/MM/yyyy"))),
+                empleado.getNombres(), empleado.getApellidos(), empleado.getEdad(), Date.valueOf(LocalDate.parse(empleado.getFechaDeIngreso(), DateTimeFormatter.ofPattern("dd/MM/yyyy"))),
                 empleado.getPuesto(), empleado.getSalario());
         return empleado;
     }

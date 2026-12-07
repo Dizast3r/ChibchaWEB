@@ -73,7 +73,7 @@ Los módulos del backend son `autorizaciondeusuario`, `portalcliente`, `gestiond
 - **servicios**: la interfaz `Service` es la fachada del módulo. El `ServiceImp` coordina las validaciones y los mappers. El validador agrupa las reglas de los datos de entrada.
 - **dominio**: las clases del modelo de dominio, con sus atributos, getters y setters. Aquí viven los patrones Visitor, Template Method y Builder.
 - **mapeo**: los **Mappers** del modelo (`ClienteMapper`, `TicketMapper`…) convierten entre la base de datos y el dominio. Usan `JdbcTemplate` con SQL escrito a mano; cada consulta convierte sus filas en objetos con un `RowMapper` (una lambda de Spring JDBC).
-- **dtos**: los DTO que aparecen en los diagramas del modelo (`CredencialesInicioDTO`, `CredencialesRegistroDTO`, `UsuarioDTO`, `EmpleadoDTO`, `TicketDTO`). Ninguno de los que salen del servidor lleva la contraseña.
+- **dtos**: los DTO que aparecen en los diagramas del modelo (`CredencialesInicioDTO`, `CredencialesRegistroDTO`, `UsuarioDTO`, `TicketDTO`). Ninguno de los que salen del servidor lleva la contraseña.
 
 El código solo tiene las clases, atributos y operaciones del modelo estructural. Lo único que no está en el modelo son los controladores REST y la clase de arranque de Spring Boot, que el modelo no representa porque son la entrada HTTP (ver `JUSTIFICACIONES.md`).
 
@@ -85,7 +85,6 @@ Spring no convierte entidades a DTO por sí solo: Jackson solo serializa el obje
 |---|---|---|
 | `Usuario` → `UsuarioDTO` | `AutorizacionUsuarioServiceImp.iniciarSesion` | Nada: `idUsuario`, `correo` y `rol` coinciden. El hash no se copia porque el DTO no lo tiene. |
 | `Ticket` → `TicketDTO` | `ServicioTecnicoServiceImp.consultarTickets` | La fecha (de `Date` a texto `yyyy-MM-dd HH:mm`), `correoSolicitante` (del usuario del cliente) y `escalable` (de `ValidadorServicioTecnico.sePuedeEscalar`). |
-| `Empleado` → `EmpleadoDTO` | `GestionEmpleadoController`, porque `GestionEmpleadoService` devuelve la entidad | `correo` (del usuario del empleado). |
 | `Ticket` → `TicketDTO` (tickets del cliente) | `PortalClienteController`, porque `buscarTicketsCliente` devuelve entidades | La fecha y `correoSolicitante`; `escalable` queda en `false` porque el cliente no escala tickets. |
 
 Los clientes se envían como la entidad `Cliente`. El código de seguridad de la tarjeta y el hash de la contraseña están marcados con `@JsonIgnore` de Jackson, así que no salen del servidor; la interfaz muestra solo los últimos 4 dígitos de la tarjeta.

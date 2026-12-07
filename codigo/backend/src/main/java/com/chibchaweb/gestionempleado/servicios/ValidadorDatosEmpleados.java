@@ -9,7 +9,8 @@ import java.time.format.ResolverStyle;
 import org.springframework.stereotype.Component;
 
 /**
- * Reglas de validación de un empleado nuevo: edad entre 18 y 100 años, puesto no vacío, salario positivo
+ * Reglas de validación de un empleado nuevo: nombres y apellidos no vacíos, edad entre 18 y 100 años,
+ * puesto no vacío, salario positivo
  * y fecha de ingreso válida que no sea futura.
  */
 @Component
@@ -21,7 +22,9 @@ public class ValidadorDatosEmpleados {
      */
     public boolean esDatosRegistroValido(Empleado empleado) {
         if (empleado == null || empleado.getEdad() < 18 || empleado.getEdad() > 100
-                || empleado.getPuesto() == null || empleado.getPuesto().isBlank() || empleado.getSalario() <= 0) {
+                || empleado.getPuesto() == null || empleado.getPuesto().isBlank() || empleado.getSalario() <= 0
+                || empleado.getNombres() == null || empleado.getNombres().isBlank()
+                || empleado.getApellidos() == null || empleado.getApellidos().isBlank()) {
             return false;
         }
         try {

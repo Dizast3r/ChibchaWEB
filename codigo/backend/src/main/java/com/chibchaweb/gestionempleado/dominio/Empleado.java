@@ -8,12 +8,18 @@ import java.util.UUID;
  */
 public class Empleado {
 
+    /** Apellidos del empleado. Rango: Texto no vacío. */
+    private String apellidos;
+
     /** Edad del empleado en años. Rango: Entero > 0. */
     private int edad;
     /** Fecha en que el empleado ingresó a la empresa. Rango: Fecha válida (p. ej. dd/mm/aaaa). */
     private String fechaDeIngreso;
     /** Identificador único del empleado. Rango: UUID válido. */
     private UUID idEmpleado;
+
+    /** Nombres del empleado. Rango: Texto no vacío. */
+    private String nombres;
     /** Cargo o rol que desempeña en la empresa. Rango: Texto no vacío (p. ej. Desarrollador Frontend). */
     private String puesto;
     /** Salario del empleado. Rango: Número > 0. */
@@ -23,6 +29,16 @@ public class Empleado {
 
     /** Constructor vacío; los datos se asignan con los métodos set. */
     public Empleado() {
+    }
+
+    /** Devuelve el valor del atributo apellidos. */
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    /** Asigna el valor del atributo apellidos. */
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     /** Devuelve el valor del atributo edad. */
@@ -53,6 +69,16 @@ public class Empleado {
     /** Asigna el valor del atributo idEmpleado. */
     public void setIdEmpleado(UUID idEmpleado) {
         this.idEmpleado = idEmpleado;
+    }
+
+    /** Devuelve el valor del atributo nombres. */
+    public String getNombres() {
+        return nombres;
+    }
+
+    /** Asigna el valor del atributo nombres. */
+    public void setNombres(String nombres) {
+        this.nombres = nombres;
     }
 
     /** Devuelve el valor del atributo puesto. */

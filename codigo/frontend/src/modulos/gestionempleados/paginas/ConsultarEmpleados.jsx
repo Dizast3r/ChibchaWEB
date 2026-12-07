@@ -32,7 +32,7 @@ export function ConsultarEmpleados() {
             empleados.map((e) => (
               <div key={e.idEmpleado} className={`registro${marcado === e.idEmpleado ? ' activo' : ''}`}
                 onClick={() => setMarcado(e.idEmpleado)} onDoubleClick={() => setVisto(e)}>
-                <div><b>{e.puesto}</b><small>Ingreso: {e.fechaDeIngreso}</small></div>
+                <div><b>{`${e.nombres} ${e.apellidos}`.trim()}</b><small>{e.puesto} · Ingreso: {e.fechaDeIngreso}</small></div>
               </div>
             ))}
           <div className="pie-lista">Doble clic en un registro para consultar</div>
@@ -42,11 +42,13 @@ export function ConsultarEmpleados() {
           <p className="nota">Solo lectura.</p>
           {!visto ? <CajaInfo>Haz doble clic en un empleado de la lista para ver su información.</CajaInfo> : (
             <div className="campos">
+              <Campo etiqueta="Nombres"><input className="entrada" readOnly value={visto.nombres} /></Campo>
+              <Campo etiqueta="Apellidos"><input className="entrada" readOnly value={visto.apellidos} /></Campo>
               <Campo etiqueta="Rol o cargo en la empresa"><input className="entrada" readOnly value={visto.puesto} /></Campo>
               <Campo etiqueta="Fecha de ingreso"><input className="entrada" readOnly value={visto.fechaDeIngreso} /></Campo>
               <Campo etiqueta="Edad"><input className="entrada" readOnly value={`${visto.edad} años`} /></Campo>
               <Campo etiqueta="Salario"><input className="entrada" readOnly value={pesos(visto.salario)} /></Campo>
-              {visto.correo && <Campo etiqueta="Correo electrónico" ancho><input className="entrada" readOnly value={visto.correo} /></Campo>}
+              {visto.usuario?.correo && <Campo etiqueta="Correo electrónico" ancho><input className="entrada" readOnly value={visto.usuario.correo} /></Campo>}
             </div>
           )}
         </div>
